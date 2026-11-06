@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中小機構という組織を考える</title>
+<style>
+:root {
+  --blue:    #1a4f7a;
+  --blue-lt: #2d7ab5;
+  --accent:  #e8811a;
+  --bg:      #f5f7fa;
+  --white:   #ffffff;
+  --text:    #1e2832;
+  --muted:   #5a6472;
+  --border:  #dde3ea;
+  --tag-bg:  #e8f0f9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.85;
+  padding-top: 56px;
+}
+
+/* ── Fixed top bar ── */
+header {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 56px;
+  background: linear-gradient(135deg, var(--blue) 0%, #0f3356 100%);
+  color: #fff;
+  display: flex; align-items: center;
+  padding: 0 24px; gap: 1rem;
+  z-index: 200;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.site-title { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.9); white-space: nowrap; flex-shrink: 0; }
+
+/* ── TTS bar ── */
+.tts-bar { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
+.tts-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.9rem; border-radius: 99px; border: 1.5px solid rgba(200,214,232,0.5); background: transparent; color: #c8d6e8; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border-color .2s; white-space: nowrap; }
+.tts-btn:hover { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.6); }
+.tts-btn.playing { background: rgba(255,255,255,0.18); color: #fff; border-color: rgba(255,255,255,0.7); }
+.tts-stop { display: none; align-items: center; padding: 0.3rem 0.75rem; border-radius: 99px; border: 1.5px solid rgba(200,214,232,0.3); background: transparent; color: #c8d6e8; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+.tts-select { padding: 0.28rem 0.6rem; border-radius: 99px; border: 1.5px solid rgba(200,214,232,0.3); background: rgba(255,255,255,0.08); color: #c8d6e8; font-size: 0.8rem; cursor: pointer; max-width: 200px; }
+.tts-label { font-size: 0.75rem; color: rgba(200,214,232,0.7); white-space: nowrap; }
+
+/* ── Hero ── */
+.hero { background: linear-gradient(135deg, var(--blue) 0%, #0f3356 100%); color: #fff; padding: 56px 40px 48px; text-align: center; }
+.hero .label { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; font-size: 11px; letter-spacing: .1em; padding: 4px 12px; margin-bottom: 20px; text-transform: uppercase; }
+.hero h1 { font-size: 26px; font-weight: 700; line-height: 1.4; margin-bottom: 12px; }
+.hero p.sub { font-size: 13px; color: rgba(255,255,255,0.7); }
+
+/* ── Nav ── */
+nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 40px; position: sticky; top: 56px; z-index: 100; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0; list-style: none; max-width: 1000px; margin: 0 auto; }
+nav ul li a { display: block; padding: 14px 16px; font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; white-space: nowrap; }
+nav ul li a:hover { color: var(--blue-lt); border-bottom-color: var(--blue-lt); }
+
+/* ── Layout ── */
+.container { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+
+/* ── Overview card ── */
+.overview { background: var(--white); border-radius: 10px; border: 1px solid var(--border); padding: 36px 40px; margin-bottom: 48px; }
+.overview h2 { font-size: 20px; font-weight: 700; color: var(--blue); margin-bottom: 16px; }
+.overview p { margin-bottom: 14px; color: var(--text); }
+
+/* ── Section ── */
+section { background: var(--white); border-radius: 10px; border: 1px solid var(--border); padding: 36px 40px; margin-bottom: 28px; scroll-margin-top: 56px; }
+section h2 { font-size: 19px; font-weight: 700; color: var(--blue); padding-bottom: 12px; border-bottom: 2px solid var(--blue); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+section h2 .icon { width: 32px; height: 32px; background: var(--blue); color: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+section p { margin-bottom: 16px; color: var(--text); }
+section p:last-child { margin-bottom: 0; }
+
+/* ── Policy tag ── */
+.policy-tag { display: inline-block; background: var(--tag-bg); color: var(--blue); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px; margin-bottom: 18px; border: 1px solid #c5d9ee; }
+
+/* ── Highlight box ── */
+.highlight { background: #fff8ee; border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; padding: 16px 20px; margin: 20px 0; font-size: 14px; color: #5a3a00; }
+.highlight strong { color: var(--accent); }
+
+/* ── Data stat ── */
+.stats { display: flex; gap: 16px; margin: 24px 0; flex-wrap: wrap; }
+.stat { flex: 1; min-width: 160px; background: var(--tag-bg); border-radius: 8px; padding: 18px 20px; text-align: center; }
+.stat .val { font-size: 28px; font-weight: 700; color: var(--blue); line-height: 1; margin-bottom: 4px; }
+.stat .val span { font-size: 16px; }
+.stat .lbl { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+/* ── Conclusion ── */
+.conclusion { background: linear-gradient(135deg, var(--blue) 0%, #0f3356 100%); color: #fff; border-radius: 10px; padding: 40px 44px; margin-bottom: 28px; }
+.conclusion h2 { font-size: 20px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.25); }
+.conclusion p { margin-bottom: 16px; color: rgba(255,255,255,0.9); line-height: 1.9; }
+.conclusion p:last-child { margin-bottom: 0; }
+.conclusion .point { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 18px 22px; margin-bottom: 14px; border-left: 3px solid var(--accent); }
+.conclusion .point .pt-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #fff; }
+.conclusion .point p { font-size: 13px; margin-bottom: 0; color: rgba(255,255,255,0.85); }
+
+/* ── Footer ── */
+footer { text-align: center; font-size: 12px; color: var(--muted); padding: 24px; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  body { padding-top: 48px; }
+  header { padding: 0 0.75rem; height: auto; min-height: 48px; gap: 0.4rem; flex-wrap: nowrap; }
+  .site-title { font-size: 11px; max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
+  .tts-bar { gap: 0.25rem; }
+  .tts-btn { font-size: 0.73rem; padding: 0.2rem 0.6rem; }
+  .tts-stop { font-size: 0.73rem; padding: 0.2rem 0.5rem; }
+  .tts-select { font-size: 0.7rem; max-width: 95px; padding: 0.18rem 0.35rem; }
+  .tts-label { display: none; }
+  nav { top: 48px; padding: 0 12px; }
+  nav ul li a { padding: 12px 10px; font-size: 11px; }
+  .hero { padding: 40px 20px 36px; }
+  .hero h1 { font-size: 20px; }
+  .container { padding: 32px 16px 60px; }
+  section, .overview { padding: 28px 20px; }
+  section p, .overview p, .conclusion p { font-size: 14px; }
+  .layer-grid { grid-template-columns: 1fr; }
+  .conclusion { padding: 28px 24px; }
+  .stats { gap: 10px; }
+  .stat { min-width: 140px; }
+}
+.cite-ref { font-size: 0.78em; vertical-align: super; color: var(--blue-lt); font-weight: 700; white-space: nowrap; margin-left: 1px; }
+.references { background: var(--white); border-radius: 10px; border: 1px solid var(--border); padding: 36px 40px; margin-bottom: 28px; scroll-margin-top: 56px; }
+.references h2 { font-size: 19px; font-weight: 700; color: var(--blue); padding-bottom: 12px; border-bottom: 2px solid var(--blue); margin-bottom: 24px; }
+.ref-list { list-style: none; }
+.ref-list li { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.75; display: flex; gap: 12px; align-items: baseline; }
+.ref-list li:last-child { border-bottom: none; }
+.ref-num { flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--blue-lt); background: var(--tag-bg); border-radius: 4px; padding: 2px 7px; }
+.ref-list a { color: var(--blue-lt); text-decoration: none; word-break: break-all; }
+.ref-list a:hover { text-decoration: underline; }
+.ref-tag { display: inline-block; font-size: 10px; font-weight: 700; background: #f0f4f8; color: var(--muted); border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
+section h3 { font-size: 15.5px; font-weight: 700; color: var(--blue-lt); margin: 28px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); line-height: 1.5; }
+section h3:first-of-type { margin-top: 4px; }
+.tbl-wrap { overflow-x: auto; margin: 20px 0 24px; -webkit-overflow-scrolling: touch; }
+table.rank { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.55; min-width: 520px; }
+table.rank th { background: var(--blue); color: #fff; font-weight: 700; padding: 9px 10px; text-align: left; white-space: nowrap; }
+table.rank td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.rank tbody tr:nth-child(even) td { background: #f8fafc; }
+table.rank tr.top td { background: #fff8ee; font-weight: 700; }
+table.rank td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.rank small { font-weight: 400; color: var(--muted); }
+@media (max-width: 640px) { .references { padding: 28px 20px; } table.rank { font-size: 12px; } }
+.part-banner { background: var(--white); border: 2px solid var(--blue); border-radius: 10px; padding: 22px 28px; margin: 12px 0 28px; scroll-margin-top: 110px; position: relative; overflow: hidden; }
+.part-banner::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--accent); }
+.face-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 24px; }
+.face { background: var(--tag-bg); border-radius: 8px; padding: 16px 18px; border-top: 4px solid var(--blue-lt); }
+.face-h { font-weight: 700; color: var(--blue); font-size: 15px; margin-bottom: 6px; }
+.face-b { font-size: 13px; line-height: 1.75; color: var(--text); }
+.face-b strong { color: var(--accent); }
+.layer-map { margin: 20px 0 26px; font-size: 13px; }
+.lm-row { display: flex; align-items: stretch; gap: 10px; border-radius: 8px; padding: 10px; }
+.lm-tag { flex: 0 0 76px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: #fff; background: var(--blue); border-radius: 6px; text-align: center; padding: 6px 4px; }
+.lm-boxes { flex: 1; display: flex; flex-wrap: wrap; gap: 8px; }
+.lm-boxes span { flex: 1 1 140px; background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; line-height: 1.55; }
+.lm-watch { background: #f0f2f5; } .lm-watch .lm-tag { background: var(--muted); }
+.lm-plan { background: var(--tag-bg); }
+.lm-core { background: #fff3e3; } .lm-core .lm-tag { background: var(--accent); } .lm-core .lm-boxes span { border: 2px solid var(--accent); font-size: 14px; }
+.lm-ops { background: var(--tag-bg); } .lm-ops .lm-tag { background: var(--blue-lt); }
+.lm-sme { background: #eef6ee; } .lm-sme .lm-tag { background: #3d7a4a; }
+.lm-arrow { text-align: center; color: var(--muted); font-size: 11.5px; padding: 4px 0; }
+.lm-side { margin-top: 12px; font-size: 12.5px; color: var(--muted); border: 1px dashed var(--border); border-radius: 6px; padding: 8px 12px; }
+@media (max-width: 640px) { .face-grid { grid-template-columns: 1fr; } .lm-row { flex-direction: column; } .lm-tag { flex: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="site-title">R7年度会計検査院報告</div>
+  <div class="tts-bar">
+    <button class="tts-btn" id="tts-btn">▶ 読み上げ</button>
+    <button class="tts-stop" id="tts-stop">■ 停止</button>
+    <select class="tts-select" id="tts-voice"></select>
+    <select class="tts-select" id="tts-rate" style="max-width:80px">
+      <option value="0.5">0.5×</option>
+      <option value="0.75">0.75×</option>
+      <option value="1.0" selected>1.0×</option>
+      <option value="1.25">1.25×</option>
+      <option value="1.5">1.5×</option>
+      <option value="1.75">1.75×</option>
+      <option value="2.0">2.0×</option>
+    </select>
+    <span class="tts-label" id="tts-label"></span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="label">トピックス</div>
+  <h1>中小機構という組織を考える<br>― 役割・関係機関の構造と、その是非</h1>
+  <p class="sub">令和7年度決算検査報告で指摘金額の約58％を占めた独立行政法人中小企業基盤整備機構について、組織の成り立ち、中小企業庁などとの関係、存在意義と課題を整理する</p>
+</div>
+
+<nav>
+  <ul>
+    <li><a href="#overview">全体像</a></li>
+    <li><a href="#origin">成り立ち</a></li>
+    <li><a href="#functions">4つの顔</a></li>
+    <li><a href="#map">関係機関マップ</a></li>
+    <li><a href="#meti">中小企業庁との関係</a></li>
+    <li><a href="#audit">検査報告に映る姿</a></li>
+    <li><a href="#pros">存在意義</a></li>
+    <li><a href="#cons">構造的課題</a></li>
+    <li><a href="#options">選択肢</a></li>
+    <li><a href="#conclusion">総括</a></li>
+    <li><a href="#references">参考文献</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+  <div class="overview" id="overview">
+    <h2>全体像</h2>
+    <p>令和7年度決算検査報告で、中小企業基盤整備機構（中小機構）関連の指摘金額は846億円と、全体1445.7億円の約58％を占めました。共済システム再構築（679億円）、地域中小企業応援ファンド（160億円）、ものづくり補助金の賃上げ要件、事業再構築補助金の不当支出と、指摘は機構の業務のほぼ全域に及んでいます<sup class="cite-ref">※1</sup>。これは個別の失敗の集積なのか、それとも組織の在り方そのものに根ざすものなのか。本レポートはこの問いを出発点に、中小機構という組織を考察します。</p>
+    <p>結論を先に言えば、中小機構は「政策の企画は中小企業庁、実施は機構、実務の多くはさらに外部の事務局」という<strong>多層的な分業構造</strong>の中間に位置し、加えて約20兆円の共済、2.5兆円規模の補助金基金、1389億円の地域ファンド融資など、性格のまったく異なる巨大な「器」を同時に抱えています。この構造は、全国一律の支援を迅速に行う力の源泉である一方、責任の所在を曖昧にし、発注者としての能力を空洞化させやすいという弱点も持ちます。検査報告の指摘は、その弱点が複数の業務で同時に表面化したものと読むことができます。</p>
+    <p>なお、本レポートの後半（存在意義・構造的課題・選択肢）は、公表資料をもとにした筆者の考察です。組織の存廃や再編について特定の結論を推すものではなく、論点と選択肢を並べることを目的としています。</p>
+  </div>
+
+  <section id="origin">
+    <h2><span class="icon">🏛️</span>組織の成り立ち</h2>
+    <div class="policy-tag">独立行政法人中小企業基盤整備機構法（平成14年法律第147号）</div>
+    <div class="stats">
+      <div class="stat"><div class="val">2004<span>年</span></div><div class="lbl">3法人の統合で設立（平成16年7月）</div></div>
+      <div class="stat"><div class="val">約800<span>人</span></div><div class="lbl">常勤職員規模（本部＋地域本部9か所）</div></div>
+      <div class="stat"><div class="val">358<span>万者</span></div><div class="lbl">中期目標で支援を届けるとする中小企業等の数</div></div>
+    </div>
+    <p>中小機構は平成16年7月、特殊法人等改革の流れの中で、<strong>中小企業総合事業団</strong>（平成11年設立）、<strong>地域振興整備公団</strong>（昭和49年設立）、<strong>産業基盤整備基金</strong>（昭和62年設立）の3法人を統合して設立されました。所管は経済産業省で、経済産業大臣が定める中期目標に沿って業務を行う「中期目標管理法人」です<sup class="cite-ref">※3</sup>。統合時は常勤職員884人、29部100課から8部40課室へ組織を縮減しており、発足当初から「スリム化」を求められてきた組織でもあります<sup class="cite-ref">※4</sup>。</p>
+    <p>出自の異なる3法人を束ねたことは、現在の業務の幅広さにそのまま表れています。中小企業総合事業団からは共済、経営支援、人材育成（中小企業大学校）、高度化融資を、地域振興整備公団からは産業用地の整備・管理を、産業基盤整備基金からは出資や債務保証の機能を引き継ぎました。令和6年度からの中期目標（令和10年度までの5年間）では、「中小企業政策全般にわたる総合的な支援・実施機関」と位置づけられ、成長・挑戦への支援、事業継続と地域経済への貢献、経営環境変化への対応を3本柱としています<sup class="cite-ref">※5</sup>。</p>
+  </section>
+
+  <section id="functions">
+    <h2><span class="icon">🎭</span>中小機構の「4つの顔」</h2>
+    <div class="policy-tag">業務の性格による整理（筆者）</div>
+    <p>中小機構の業務は多岐にわたりますが、性格で分けると次の4つの「顔」に整理できます。ここで重要なのは、それぞれが求める組織能力がまったく異なるという点です。</p>
+    <div class="face-grid">
+      <div class="face"><div class="face-h">① 政策の「受け皿」</div><div class="face-b">ものづくり補助金、事業再構築補助金、省力化投資補助金など、国の大型補助金の実施主体。国費で基金を造成し、審査・確定検査などの実務は外部の事務局に委託する。<br><strong>求められる力：</strong>大量案件の迅速・公正な執行管理、効果検証</div></div>
+      <div class="face"><div class="face-h">② セーフティネットの運営者</div><div class="face-b">小規模企業共済（172万者）と中小企業倒産防止共済（67万者）を運営。資産は合わせて約20兆円。<br><strong>求められる力：</strong>長期の資産運用、確実な契約管理、基幹システムの安定運用</div></div>
+      <div class="face"><div class="face-h">③ 金融・投資の担い手</div><div class="face-b">都道府県と協調する高度化融資、地域中小企業応援ファンドへの貸付（残高1389億円）、ベンチャーファンドへの出資など。<br><strong>求められる力：</strong>与信・ポートフォリオ管理、規模の適正化</div></div>
+      <div class="face"><div class="face-h">④ 支援インフラの全国本部</div><div class="face-b">中小企業大学校での人材育成、経営相談、各地の支援拠点の後方支援、インキュベーション施設・産業用地の運営など。<br><strong>求められる力：</strong>専門人材、地域支援機関とのネットワーク</div></div>
+    </div>
+    <p>令和7年度の検査報告の指摘は、この4つの顔のうち3つにまたがっています。①では事業再構築補助金の不当支出（21件・3億1468万円）とものづくり補助金の賃上げ要件の確認不足（3億2740万円）、②では共済システム再構築（679億3028万円）、③では地域ファンドの規模見直し（160億円）です<sup class="cite-ref">※1</sup>。1つの組織がこれほど性格の異なる業務を抱えていること自体が、ガバナンス上の難しさの一因と考えられます。</p>
+  </section>
+
+  <section id="map">
+    <h2><span class="icon">🗺️</span>関係機関マップ</h2>
+    <div class="policy-tag">企画・実施・事務・支援・監視の分業構造</div>
+    <p>中小企業政策は、多数の組織の分業で成り立っています。中小機構を中心に、主な関係を整理すると次のようになります。</p>
+    <div class="layer-map">
+      <div class="lm-row lm-watch"><div class="lm-tag">監視・評価</div><div class="lm-boxes"><span>会計検査院</span><span>行政改革推進本部（行政事業レビュー・基金点検）</span><span>国会</span></div></div>
+      <div class="lm-arrow">▼ 検査・点検・評価</div>
+      <div class="lm-row lm-plan"><div class="lm-tag">企画・所管</div><div class="lm-boxes"><span><strong>経済産業省／中小企業庁</strong><br>制度設計・予算確保・中期目標の策定・業績評価・指導監督</span><span>経済産業局（地方）</span></div></div>
+      <div class="lm-arrow">▼ 運営費交付金・国庫補助金（基金造成）・中期目標</div>
+      <div class="lm-row lm-core"><div class="lm-tag">実施</div><div class="lm-boxes"><span><strong>中小企業基盤整備機構</strong><br>補助金の実施主体／共済の運営／融資・出資／大学校・相談</span></div></div>
+      <div class="lm-arrow">▼ 事務局委託・補助・協調</div>
+      <div class="lm-row lm-ops"><div class="lm-tag">事務・連携</div><div class="lm-boxes"><span>補助金事務局<br>（例：全国中小企業団体中央会、民間委託先）</span><span>都道府県<br>（高度化融資・地域ファンドの協調）</span><span>商工会・商工会議所・中央会等の支援機関</span><span>システム開発・コンサル事業者</span></div></div>
+      <div class="lm-arrow">▼ 補助金・共済・支援</div>
+      <div class="lm-row lm-sme"><div class="lm-tag">受益者</div><div class="lm-boxes"><span>中小企業・小規模事業者・個人事業主（共済加入者 約240万者）</span></div></div>
+      <div class="lm-side"><strong>別系統（金融）：</strong>日本政策金融公庫（政策融資）、信用保証協会（信用保証）は中小機構とは別の系統で中小企業金融を担う。</div>
+    </div>
+    <p><strong>中小企業庁と中小機構。</strong>中小企業庁は経済産業省の外局として中小企業政策の企画・立案を担い、両共済の制度も所掌しています。中小機構はその「実施機関」として事業を運営します<sup class="cite-ref">※1</sup>。経済産業大臣が中期目標を定め、毎年度の業績を評価し、運営費交付金（令和6年度概算要求で212億円）や国庫補助金を通じて財源を供給します<sup class="cite-ref">※5</sup>。つまり、中小機構は政策の中身を自ら決める組織ではなく、決められた政策を形にする組織です。</p>
+    <p><strong>機構と事務局。</strong>大型補助金では、機構がさらに外部に事務局業務を委託します。検査報告によれば、ものづくり補助金では全国中小企業団体中央会が補助事業者となり、確定検査等を各都道府県の中央会に委託しています。事業再構築補助金では、確定検査等の事務局業務を民間企業（株式会社パソナ）に委託しています<sup class="cite-ref">※1</sup>。令和5年秋の行政事業レビューでは、事業再構築補助金の事務局人員が約3,600人に上ることが示されました<sup class="cite-ref">※6</sup>。</p>
+    <p><strong>機構と都道府県。</strong>高度化融資や地域ファンドは、都道府県が主体となる事業に機構が資金を貸し付ける協調型の仕組みです。地域ファンドでは、規模見直しの基準を道県ごとに定めており、そのばらつきが今回の指摘につながりました<sup class="cite-ref">※1</sup>。</p>
+    <p><strong>監視の層。</strong>会計検査院の検査に加え、行政改革推進本部による行政事業レビューや基金の点検、経済産業大臣による業績評価と、外部からのチェックは何重にもかかっています。それでもなお問題が累積したことは、チェックの「量」ではなく「効き方」が問われていることを示しています。</p>
+  </section>
+
+  <section id="meti">
+    <h2><span class="icon">🔗</span>中小企業庁との関係に潜む構造問題</h2>
+    <div class="policy-tag">「企画と実施の分離」の功罪</div>
+    <p>令和7年度の検査報告で中小機構が関わる意見表示・処置要求は3件ありますが、いずれも宛先は<strong>「中小企業庁長官及び中小機構理事長」</strong>の連名です。そして3件とも、要求の最後の項目は「中小企業庁において、機構に対して指導、助言等を行うこと」で締めくくられています。過年度分の事業再構築補助金に関する意見（令和6年度報告）も同じ形でした<sup class="cite-ref">※1</sup>。</p>
+    <div class="tbl-wrap"><table class="rank">
+      <thead><tr><th>案件</th><th>機構への要求</th><th>中小企業庁への要求</th></tr></thead>
+      <tbody>
+        <tr><td>共済システム再構築</td><td>品質確認後のリリース（34条）／体制整備（36条）</td><td>ア・イが確実に行われるよう指導・助言（36条）</td></tr>
+        <tr><td>ものづくり補助金の賃上げ要件</td><td>中央会への指導・確認体制の整備（34条・36条）</td><td>機構・中央会への指導・助言（36条）</td></tr>
+        <tr><td>地域ファンドの規模・効果検証</td><td>見直し基準の提示・効果検証等（36条）</td><td>機構への指導・助言（36条）</td></tr>
+        <tr><td>事業再構築補助金の財産使用（R6年度報告）</td><td>使用状況の把握・報告方法の見直し</td><td>機構への指導・助言（措置済）</td></tr>
+      </tbody>
+    </table></div>
+    <p>この定型的な構造は、両者の関係の本質を映しています。制度を設計するのは中小企業庁、執行の責任を負うのは機構、そして庁は機構を「指導」する立場にあります。共済システムの件では、中小企業庁は令和6年3月に遅延原因の精査と再発防止を、7年12月に原因究明とプロジェクト管理の徹底を指導していましたが、院は「中小企業庁において機構に対する指導が十分でなかった」ことを発生原因の一つに挙げています<sup class="cite-ref">※1</sup>。</p>
+    <p>企画と実施を分ける独立行政法人制度の本来の狙いは、実施部門に自律性と効率性を持たせ、企画部門は目標設定と評価に専念することでした。しかし実際には、①政策の中身と予算は庁が決め、②機構はそれを期限内に執行することを求められ、③問題が起きると庁が「指導」する――という関係になりやすく、機構の自律的な判断の余地と、庁の結果責任の両方が曖昧になります。共済システムでいえば、制度を所掌する庁が「新業務フロー」の法的な実現可能性を事前に確認できなかったのか、という問いも成り立ちます。</p>
+    <div class="highlight"><strong>もう一段の分離：</strong>補助金事業では、庁（企画）→ 機構（実施主体）→ 事務局（審査・確定検査）→ 再委託先、と分業がさらに深くなります。令和5年秋の行政事業レビューでは、有識者から「審査や運営の根幹を委託しているのは問題」「審査の質の管理は直接実施すべき」との指摘が出ました<sup class="cite-ref">※6</sup>。分業の層が増えるほど、現場の実態が企画側に届きにくくなります。</div>
+  </section>
+
+  <section id="audit">
+    <h2><span class="icon">🔎</span>令和7年度検査報告に映る中小機構</h2>
+    <div class="policy-tag">会計検査院「令和7年度決算検査報告の概要」</div>
+    <div class="tbl-wrap"><table class="rank">
+      <thead><tr><th>区分</th><th>案件</th><th>金額</th><th>「顔」</th></tr></thead>
+      <tbody>
+        <tr class="top"><td>34条・36条</td><td>共済システムの再構築</td><td class="num">679億3028万円</td><td>②共済</td></tr>
+        <tr><td>36条</td><td>地域中小企業応援ファンドの規模見直し・効果検証</td><td class="num">160億円<br><small>（背景1389億2000万円）</small></td><td>③金融</td></tr>
+        <tr><td>34条・36条</td><td>ものづくり補助金の賃上げ要件の確認等</td><td class="num">3億2740万円</td><td>①受け皿</td></tr>
+        <tr><td>不当事項</td><td>事業再構築補助金（21件）</td><td class="num">3億1468万円</td><td>①受け皿</td></tr>
+        <tr><td>不当事項</td><td>ものづくり補助金（4件）</td><td class="num">3552万円</td><td>①受け皿</td></tr>
+        <tr><td>過年度の結果</td><td>事業再構築補助金の財産使用・事業化状況の把握</td><td class="num">（措置済）</td><td>①受け皿</td></tr>
+      </tbody>
+    </table></div>
+    <p>補助金関係の不当事項は1件あたりの金額は小さいものの、内容は示唆的です。事業再構築補助金では、21事業主体・22事業で、他の補助金との重複、事業の大半を外注して企画だけを行うもの、売上高等減少要件の不充足、同一法人とみなされる会社の既受給、対象外経費の算入、取得財産の無断処分などが見つかりました。院は、受託事業者（事務局）の指導が不十分だったことに加え、機構の受託事業者に対する指導・監督が不十分だったことを原因に挙げています。ものづくり補助金では、国等の他の補助金と同じ事業に申請していた事例があり、交付申請書で「これまでに交付を受けた補助金等はない」と申告していたものも含まれます<sup class="cite-ref">※1</sup>。事前審査を外部事務局が大量処理する仕組みで、重複受給の確認がすり抜けていたことになります。</p>
+    <p>ものづくり補助金は令和2年度から7年度までに38,926事業に計3277億円が交付されましたが、事業計画期間中の賃上げ目標の達成状況の確認や、未達時の返還要否の判定が十分でないと指摘されました<sup class="cite-ref">※1</sup>。「賃上げ」を条件に補助する政策の実効性を担保するのは、まさに採択後のフォローアップです。</p>
+  </section>
+
+  <section id="pros">
+    <h2><span class="icon">👍</span>考察①　中小機構の存在意義</h2>
+    <div class="policy-tag">肯定的に評価される論点（筆者の整理）</div>
+    <p><strong>全国一律・大規模の執行能力。</strong>コロナ禍で国は中小企業支援に巨額の予算を投じましたが、その執行の受け皿となったのが中小機構でした。事業再構築補助金だけでも、基金への国費の造成は5回の予算措置で累計約2.5兆円に上り、令和5年度時点で8万件を超える採択が行われています<sup class="cite-ref">※7</sup>。中小企業庁本体がこれを直接執行することは現実的でなく、専門の実施機関があったからこそ短期間で制度を立ち上げられたという評価は成り立ちます。経産省は秋のレビューで、事業化報告を出した事業者の9割以上が「補助金がなければ実施しなかった」と回答したと説明しています<sup class="cite-ref">※6</sup>。</p>
+    <p><strong>民間では担いにくい長期のセーフティネット。</strong>小規模企業共済は昭和40年、倒産防止共済は昭和53年から続く制度で、掛金の全額所得控除や損金算入といった税制上の措置と一体で運営されています<sup class="cite-ref">※2</sup>。約240万者・約20兆円の資産を数十年単位で預かり、廃業や取引先倒産の際に確実に給付・貸付を行う役割は、営利を目的としない公的な主体が担う意義が大きい分野です。</p>
+    <p><strong>政策の連続性とノウハウの蓄積。</strong>中小企業大学校による支援人材の育成、全国の支援拠点の後方支援、事業承継や再生の支援など、短期の補助金とは別に、継続的に蓄積されるべき知見があります。政策ごとに民間事務局を立てては解散する方式では、こうした知見は残りません。</p>
+  </section>
+
+  <section id="cons">
+    <h2><span class="icon">⚠️</span>考察②　構造的な課題</h2>
+    <div class="policy-tag">批判的に指摘される論点（筆者の整理）</div>
+    <p><strong>課題1：「器」の肥大化と効果検証の遅れ。</strong>事業再構築補助金の基金について、令和5年秋の行政事業レビューでは、2.4兆円という規模が大きすぎる、新陳代謝を阻害しかねない、成果を測る基礎数値が示されていない、といった厳しい指摘が相次ぎ、新規採択の一旦停止、基金の廃止または抜本的な組み直し、未執行額の国庫返納が提言されました<sup class="cite-ref">※6</sup>。その後、令和6・7年度に計約2039億円が国庫に返納されています。ただ、最新の基金シートでも、補助事業終了後の付加価値額増加などの成果指標の実績はまだ把握されていません<sup class="cite-ref">※7</sup>。地域ファンドでも、事業全体の効果検証と公表が行われていないことが今回指摘されました<sup class="cite-ref">※1</sup>。</p>
+    <p><strong>課題2：委託依存による「発注者能力」の空洞化。</strong>共済システムでは、要件定義・プロジェクト管理・発注者支援まで外部に委ね、現行システムを知る事業者の警告を活かせませんでした。補助金では、審査や確定検査を外部事務局に委ね、重複受給などを見逃していました<sup class="cite-ref">※1</sup>。分野は違っても、「自ら中身を確かめる力が組織の内側にない」という同じ構造が見えます。機構自身も、事務・システム企画部署の新設や専門人材の育成を改善策に掲げています<sup class="cite-ref">※2</sup>。</p>
+    <p><strong>課題3：性格の異なる業務の同居。</strong>約20兆円の共済資産を預かる「保険・年金的」な業務と、政策ごとに膨張・縮小する補助金の「執行」業務、与信判断が要る「金融」業務が1つの法人に同居しています。共済システムの費用は掛金の運用益で賄われ、手戻り費用は契約者の付加共済金を減らしました<sup class="cite-ref">※2</sup>。補助金事業の繁忙や組織の関心が、契約者の資産を預かる業務のガバナンスにどう影響したのかは、検証に値する論点です。</p>
+    <p><strong>課題4：責任の所在の曖昧さ。</strong>前述のとおり、企画（庁）と実施（機構）と実務（事務局）が分かれ、問題が起きたときの是正が「庁による指導」という形式に収れんしがちです。検査報告が繰り返し同じ形の要求を出していること自体が、この構造の表れといえます。</p>
+  </section>
+
+  <section id="options">
+    <h2><span class="icon">🧭</span>考察③　今後の在り方の選択肢</h2>
+    <div class="policy-tag">論点整理（特定の結論を推すものではない）</div>
+    <p>中小機構の在り方について、考えられる方向性を並べると次のとおりです。いずれにも利点と懸念があり、どれが望ましいかは、何を最も重視するか（迅速性、専門性、透明性、契約者保護）によって変わります。</p>
+    <div class="tbl-wrap"><table class="rank">
+      <thead><tr><th>方向性</th><th>内容</th><th>期待される効果</th><th>懸念</th></tr></thead>
+      <tbody>
+        <tr><td>A. 現体制＋ガバナンス強化</td><td>機構が公表した改善策（ITガバナンス規程、審査会、企画部署新設、人材育成）を着実に実施</td><td>混乱が少なく、即効性がある</td><td>構造問題（業務の同居、多層委託）は残る</td></tr>
+        <tr><td>B. 共済部門の分離・専門化</td><td>共済業務を独立した運営主体に切り出す（勤労者退職金共済機構のような共済専業の例もある）</td><td>契約者資産の保護、運用・システムへの専念</td><td>分離コスト、税制・法改正の必要、規模の利益の喪失</td></tr>
+        <tr><td>C. 補助金執行の見直し</td><td>大型補助金を基金方式から通常の予算措置へ戻す、審査の核心部分を内製化するなど</td><td>透明性と年度ごとの統制、審査の質の向上</td><td>緊急時の機動性の低下、内製化の人員確保</td></tr>
+        <tr><td>D. 地域機能の移管・連携強化</td><td>相談・地域ファンドなどを都道府県や地域の支援機関に寄せ、機構は全国本部機能に絞る</td><td>二重行政の解消、地域の実情への適合</td><td>地域間格差、都道府県の体制差</td></tr>
+        <tr><td>E. 企画・実施関係の再設計</td><td>庁と機構の責任分担を明文化し、重大プロジェクトは庁が事前審査・共同責任を負うなど</td><td>責任の所在の明確化</td><td>独法の自律性との緊張</td></tr>
+      </tbody>
+    </table></div>
+    <p>これらは排他的ではなく、組み合わせることも可能です。重要なのは、令和10年2月に予定される新共済システムのリリースや、事業再構築補助金基金の効果検証（中期・長期の成果目標は令和11〜13年度）といった今後の節目で、改善が実際に機能したかを検証できるよう、判断の基準を事前に明らかにしておくことでしょう<sup class="cite-ref">※7</sup>。</p>
+  </section>
+
+  <div class="conclusion" id="conclusion">
+    <h2>総括</h2>
+    <div class="point">
+      <div class="pt-title">① 中小機構は「実施機関」であり、政策の中身は中小企業庁が決める</div>
+      <p>3法人の統合で生まれた中小機構は、経産大臣の中期目標の下で、補助金の受け皿、共済の運営、金融・投資、支援インフラという性格の異なる4つの役割を同時に担っています。</p>
+    </div>
+    <div class="point">
+      <div class="pt-title">② 指摘は「4つの顔」のうち3つにまたがる</div>
+      <p>共済システム（679億円）、地域ファンド（160億円）、補助金の審査・フォローアップと、令和7年度の指摘は業務横断的でした。共通項は、外部委託の多層化による発注者能力の空洞化と、効果検証の遅れです。</p>
+    </div>
+    <div class="point">
+      <div class="pt-title">③ 中小企業庁との関係は「指導」で閉じる構造</div>
+      <p>院の要求はいずれも「庁は機構を指導・助言せよ」で締めくくられ、企画と実施の分離が責任の所在を曖昧にしています。関係の再設計も論点の一つです。</p>
+    </div>
+    <div class="point">
+      <div class="pt-title">④ 存在意義はある。問われるのは「器」と「能力」の釣り合い</div>
+      <p>全国規模の迅速な執行や長期のセーフティネットは、公的な実施機関ならではの役割です。一方で、預かる資金と業務の規模に、組織の内側の専門能力とガバナンスが追いついているかが問われています。現体制の強化から共済の分離まで、選択肢を比べる材料として、今後の節目での検証が鍵になります。</p>
+    </div>
+  </div>
+
+  <div class="references" id="references">
+    <h2>参考文献</h2>
+    <ul class="ref-list">
+      <li><span class="ref-num">1</span><span>会計検査院「令和7年度決算検査報告の概要」（令和8年11月）<span class="ref-tag">調査報告</span><br><a href="https://www.jbaudit.go.jp/report/new/summary07/pdf/fy07_gaiyou_zenbun.pdf" target="_blank" rel="noopener">https://www.jbaudit.go.jp/report/new/summary07/pdf/fy07_gaiyou_zenbun.pdf</a></span></li>
+      <li><span class="ref-num">2</span><span>中小企業基盤整備機構「共済システム再構築プロジェクトの進め方に関する会計検査院からの是正の処置要求及び意見表示について～課題の改善に向けた取組～」（令和8年10月21日）<span class="ref-tag">ニュースリリース</span><br><a href="https://www.smrj.go.jp/press/2026/qsktgp000000esfu-att/20261021_press02.pdf" target="_blank" rel="noopener">https://www.smrj.go.jp/press/2026/qsktgp000000esfu-att/20261021_press02.pdf</a></span></li>
+      <li><span class="ref-num">3</span><span>経済産業省「独立行政法人中小企業基盤整備機構 職務概要（役員公募資料）」<span class="ref-tag">政策文書</span><br><a href="https://www.meti.go.jp/information/recruit/others/doppou/pdf/023_jd_smrj.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/information/recruit/others/doppou/pdf/023_jd_smrj.pdf</a></span></li>
+      <li><span class="ref-num">4</span><span>総務省 政策評価・独立行政法人評価委員会資料「（独）中小企業基盤整備機構の事務・事業の見直しに関する当初案（概要）」（平成19年）<span class="ref-tag">政策文書</span><br><a href="https://www.soumu.go.jp/main_sosiki/hyouka/dokuritu_n/gijiroku/pdf/070921_1_1-2-1.pdf" target="_blank" rel="noopener">https://www.soumu.go.jp/main_sosiki/hyouka/dokuritu_n/gijiroku/pdf/070921_1_1-2-1.pdf</a></span></li>
+      <li><span class="ref-num">5</span><span>経済産業省「令和6年度概算要求 中小企業基盤整備機構運営費交付金」<span class="ref-tag">予算資料</span><br><a href="https://www.meti.go.jp/main/yosangaisan/fy2024/pr/ip/chuki_01.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/main/yosangaisan/fy2024/pr/ip/chuki_01.pdf</a></span></li>
+      <li><span class="ref-num">6</span><span>行政改革推進本部事務局「令和5年度秋の年次公開検証（秋のレビュー）議事録 中小企業等事業再構築促進基金」（令和5年11月12日）<span class="ref-tag">政策文書</span><br><a href="https://www.gyoukaku.go.jp/review/aki/R05/img/7_5_gijiroku.pdf" target="_blank" rel="noopener">https://www.gyoukaku.go.jp/review/aki/R05/img/7_5_gijiroku.pdf</a></span></li>
+      <li><span class="ref-num">7</span><span>経済産業省「2026年度基金シート 中小企業等事業再構築促進事業ほか」<span class="ref-tag">行政事業レビュー</span><br><a href="https://www.meti.go.jp/information_2/publicoffer/review2026/kokai/260616ks_2.pdf" target="_blank" rel="noopener">https://www.meti.go.jp/information_2/publicoffer/review2026/kokai/260616ks_2.pdf</a></span></li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  <p>素材：会計検査院「令和7年度決算検査報告の概要」、中小企業基盤整備機構 ニュースリリース（令和8年10月21日）、経済産業省・総務省・行政改革推進本部の公表資料</p>
+  <div style="margin-top:20px; padding-top:16px; border-top:1px solid #e0e0e0; font-size:11px; color:#8a939e; line-height:1.8; text-align:left; max-width:760px; margin-left:auto; margin-right:auto;">
+    【免責事項】本資料は生成AIを使用して収集・整理した情報に基づき作成したものです。内容が不正確であったり最新でない可能性があります。あくまでも参考情報としてご活用いただき、重要事項については必ず一次情報にあたり事実関係をご確認ください。本資料の利用により生じた損害について、作成者は一切の責任を負いません。
+  </div>
+</footer>
+
+<script>
+(function() {
+  const btn      = document.getElementById('tts-btn');
+  const stopBtn  = document.getElementById('tts-stop');
+  const select   = document.getElementById('tts-voice');
+  const label    = document.getElementById('tts-label');
+  const article  = document.querySelector('.container');
+  if (!btn || !article || !window.speechSynthesis) return;
+
+  const overview   = article.querySelector('.overview');
+  const sections   = article.querySelectorAll('section');
+  const conclusion = article.querySelector('.conclusion');
+  const parts = [];
+  if (overview)    parts.push(overview.innerText);
+  sections.forEach(s => parts.push(s.innerText));
+  if (conclusion)  parts.push(conclusion.innerText);
+  const rawText = parts.length ? parts.join('\n\n') : (article.innerText || article.textContent || '');
+
+  let allVoices = [], chunks = [], resumeIdx = 0, currentIdx = 0;
+  let intentionalStop = false, keepAliveTimer = null, watchdogTimer = null;
+  const PREFER_VOICES = ['七海', '圭太', 'Nanami', 'Keita'];
+
+  function populateSelect(voices) {
+    const preferred = voices.filter(v => v.lang.startsWith('ja') && PREFER_VOICES.some(n => v.name.includes(n)));
+    const allJa     = voices.filter(v => v.lang.startsWith('ja'));
+    const list      = preferred.length ? preferred : allJa.length ? allJa : voices;
+    if (!list.length) { select.style.display = 'none'; return; }
+    select.innerHTML = '';
+    const sorted = [...list.filter(v => v.localService), ...list.filter(v => !v.localService)];
+    sorted.forEach((v, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = (v.localService ? '🔒 ' : '☁ ') + v.name.replace('Microsoft ', '').replace(' - Japanese (Japan)', '');
+      select.appendChild(opt);
+    });
+    allVoices = sorted;
+  }
+  function loadVoices() {
+    const v = speechSynthesis.getVoices();
+    if (v.length) { populateSelect(v); return; }
+    speechSynthesis.addEventListener('voiceschanged', () => populateSelect(speechSynthesis.getVoices()), { once: true });
+  }
+  loadVoices();
+  function getSelectedVoice() { return allVoices[parseInt(select.value)] || null; }
+
+  function cleanText(t) {
+    return t.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').replace(/\s+/g, ' ').trim();
+  }
+  function splitChunks(text) {
+    return text.split(/\n+/).map(s => s.trim()).filter(s => s.length > 0);
+  }
+
+  function startKeepAlive() {
+    stopKeepAlive();
+    keepAliveTimer = setInterval(() => {
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        setTimeout(() => window.speechSynthesis.resume(), 50);
+      }
+    }, 14000);
+  }
+  function stopKeepAlive() { if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; } }
+
+  function armWatchdog(index) {
+    clearWatchdog();
+    watchdogTimer = setTimeout(() => {
+      if (btn.dataset.state === 'playing' && currentIdx === index) {
+        resumeIdx = index + 1; speakFrom(index + 1);
+      }
+    }, 25000);
+  }
+  function clearWatchdog() { if (watchdogTimer) { clearTimeout(watchdogTimer); watchdogTimer = null; } }
+
+  function setIdle() {
+    stopKeepAlive(); clearWatchdog();
+    if (resumeIdx > 0 && resumeIdx < chunks.length) {
+      btn.textContent = '▶ 途中から再開';
+      label.textContent = Math.round(resumeIdx / chunks.length * 100) + '% 地点〜';
+    } else {
+      btn.textContent = '▶ 読み上げ'; label.textContent = '';
+    }
+    btn.classList.remove('playing'); btn.dataset.state = 'idle'; stopBtn.style.display = 'none';
+  }
+
+  function speakFrom(index) {
+    clearWatchdog();
+    if (intentionalStop || index >= chunks.length) { if (!intentionalStop) resumeIdx = 0; setIdle(); return; }
+    currentIdx = index;
+    const voice  = getSelectedVoice();
+    const rateVal = parseFloat((document.getElementById('tts-rate') || {}).value || '1.0');
+    const text   = cleanText(chunks[index]);
+    if (!text) { resumeIdx = index + 1; speakFrom(index + 1); return; }
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'ja-JP'; utt.rate = rateVal;
+    if (voice) utt.voice = voice;
+    let done = false;
+    utt.addEventListener('end', () => {
+      if (done || intentionalStop) return;
+      done = true; clearWatchdog(); resumeIdx = index + 1; speakFrom(index + 1);
+    });
+    utt.addEventListener('error', (e) => {
+      if (done) return;
+      if (intentionalStop) { done = true; return; }
+      if (e.error === 'interrupted' || e.error === 'canceled') {
+        setTimeout(() => { if (!done && !intentionalStop && btn.dataset.state === 'playing') speakFrom(index); }, 250);
+        return;
+      }
+      done = true; clearWatchdog(); resumeIdx = index; setIdle();
+    });
+    window.speechSynthesis.speak(utt);
+    armWatchdog(index);
+  }
+
+  function startSpeech(fromIndex) {
+    intentionalStop = false;
+    chunks = splitChunks(rawText);
+    window.speechSynthesis.cancel();
+    setTimeout(() => {
+      if (intentionalStop) return;
+      const voice = getSelectedVoice();
+      btn.textContent = '⏸ 一時停止'; btn.classList.add('playing');
+      btn.dataset.state = 'playing'; stopBtn.style.display = 'inline-flex';
+      label.textContent = voice && voice.localService ? 'ローカル' : voice ? 'クラウド' : '';
+      startKeepAlive(); speakFrom(fromIndex);
+    }, 300);
+  }
+
+  btn.addEventListener('click', () => {
+    const state = btn.dataset.state || 'idle';
+    if (state === 'idle') { startSpeech(resumeIdx); }
+    else if (state === 'playing') {
+      window.speechSynthesis.pause(); btn.textContent = '▶ 再開';
+      btn.classList.remove('playing'); btn.dataset.state = 'paused';
+    } else {
+      window.speechSynthesis.resume(); btn.textContent = '⏸ 一時停止';
+      btn.classList.add('playing'); btn.dataset.state = 'playing';
+    }
+  });
+  stopBtn.addEventListener('click', () => {
+    intentionalStop = true; resumeIdx = 0;
+    stopKeepAlive(); clearWatchdog(); window.speechSynthesis.cancel(); setIdle();
+  });
+
+  /* ── テキスト選択 → ここから読み上げ ── */
+  let selTip = null;
+  function getOrCreateTip() {
+    if (selTip) return selTip;
+    selTip = document.createElement('button');
+    selTip.textContent = '▶ ここから読み上げ';
+    Object.assign(selTip.style, {
+      position: 'fixed', zIndex: '9999', background: '#1a56a0', color: '#fff',
+      border: 'none', borderRadius: '6px', padding: '6px 14px', fontSize: '13px',
+      cursor: 'pointer', display: 'none', boxShadow: '0 2px 10px rgba(0,0,0,0.35)', whiteSpace: 'nowrap'
+    });
+    document.body.appendChild(selTip);
+    return selTip;
+  }
+  function hideTip() { if (selTip) selTip.style.display = 'none'; }
+  function chunkIndexFromSelection(sel) {
+    if (!chunks.length) chunks = splitChunks(rawText);
+    const range = sel.getRangeAt(0);
+    let node = range.startContainer;
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+    const BLOCK = new Set(['P','H1','H2','H3','H4','H5','H6','LI','BLOCKQUOTE','TD','TH']);
+    while (node && node !== article) {
+      if (node.nodeType === 1 && BLOCK.has(node.tagName)) break;
+      node = node.parentNode;
+    }
+    const blockText = (node && node !== article ? (node.innerText || node.textContent || '') : sel.toString()).trim();
+    const key = blockText.substring(0, 40).replace(/\s+/g, ' ');
+    for (let i = 0; i < chunks.length; i++) {
+      if (chunks[i].substring(0, 40).replace(/\s+/g, ' ') === key || chunks[i].includes(key.substring(0, 20))) return i;
+    }
+    return 0;
+  }
+  document.addEventListener('mouseup', (e) => {
+    if (e.target === selTip) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.toString().trim()) { hideTip(); return; }
+    try { if (!article.contains(sel.getRangeAt(0).commonAncestorContainer)) { hideTip(); return; } }
+    catch { hideTip(); return; }
+    chunks = splitChunks(rawText);
+    const idx = chunkIndexFromSelection(sel);
+    const tip = getOrCreateTip();
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    tip.style.left = Math.max(4, Math.min(rect.left, window.innerWidth - 220)) + 'px';
+    tip.style.top  = (rect.top - 44) + 'px';
+    tip.style.display = 'block';
+    tip.onclick = () => { hideTip(); window.getSelection().removeAllRanges(); resumeIdx = idx; startSpeech(idx); };
+  });
+  document.addEventListener('mousedown', (e) => { if (selTip && e.target !== selTip) hideTip(); });
+  document.addEventListener('scroll', hideTip, { passive: true });
+  window.addEventListener('beforeunload', () => window.speechSynthesis.cancel());
+})();
+
+</script>
+</body>
+</html>
