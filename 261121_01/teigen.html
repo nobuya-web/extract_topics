@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>介護賃金を他業種並みにする抜本的政策転換案</title>
+  <style>
+:root {
+  --blue:    #1a4f7a;
+  --blue-lt: #2d7ab5;
+  --accent:  #e8811a;
+  --bg:      #f5f7fa;
+  --white:   #ffffff;
+  --text:    #1e2832;
+  --muted:   #5a6472;
+  --border:  #dde3ea;
+  --tag-bg:  #e8f0f9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.85;
+  padding-top: 56px;
+}
+
+/* ── Fixed top bar ── */
+header {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 56px;
+  background: linear-gradient(135deg, var(--blue) 0%, #0f3356 100%);
+  color: #fff;
+  display: flex; align-items: center;
+  padding: 0 24px; gap: 1rem;
+  z-index: 200;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.site-title { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.9); white-space: nowrap; flex-shrink: 0; }
+
+/* ── TTS bar ── */
+.tts-bar { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
+.tts-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.9rem; border-radius: 99px; border: 1.5px solid rgba(200,214,232,0.5); background: transparent; color: #c8d6e8; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border-color .2s; white-space: nowrap; }
+.tts-btn:hover { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.6); }
+.tts-btn.playing { background: rgba(255,255,255,0.18); color: #fff; border-color: rgba(255,255,255,0.7); }
+.tts-stop { display: none; align-items: center; padding: 0.3rem 0.75rem; border-radius: 99px; border: 1.5px solid rgba(200,214,232,0.3); background: transparent; color: #c8d6e8; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+.tts-select { padding: 0.28rem 0.6rem; border-radius: 99px; border: 1.5px solid rgba(200,214,232,0.3); background: rgba(255,255,255,0.08); color: #c8d6e8; font-size: 0.8rem; cursor: pointer; max-width: 200px; }
+.tts-label { font-size: 0.75rem; color: rgba(200,214,232,0.7); white-space: nowrap; }
+
+/* ── Hero ── */
+.hero { background: linear-gradient(135deg, var(--blue) 0%, #0f3356 100%); color: #fff; padding: 56px 40px 48px; text-align: center; }
+.hero .label { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; font-size: 11px; letter-spacing: .1em; padding: 4px 12px; margin-bottom: 20px; text-transform: uppercase; }
+.hero h1 { font-size: 26px; font-weight: 700; line-height: 1.4; margin-bottom: 12px; }
+.hero p.sub { font-size: 13px; color: rgba(255,255,255,0.7); }
+
+/* ── Nav ── */
+nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 40px; position: sticky; top: 56px; z-index: 100; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0; list-style: none; max-width: 1000px; margin: 0 auto; }
+nav ul li a { display: block; padding: 14px 16px; font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; white-space: nowrap; }
+nav ul li a:hover { color: var(--blue-lt); border-bottom-color: var(--blue-lt); }
+
+/* ── Layout ── */
+.container { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+
+/* ── Overview card ── */
+.overview { background: var(--white); border-radius: 10px; border: 1px solid var(--border); padding: 36px 40px; margin-bottom: 48px; }
+.overview h2 { font-size: 20px; font-weight: 700; color: var(--blue); margin-bottom: 16px; }
+.overview p { margin-bottom: 14px; color: var(--text); }
+
+/* ── Section ── */
+section { background: var(--white); border-radius: 10px; border: 1px solid var(--border); padding: 36px 40px; margin-bottom: 28px; scroll-margin-top: 56px; }
+section h2 { font-size: 19px; font-weight: 700; color: var(--blue); padding-bottom: 12px; border-bottom: 2px solid var(--blue); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+section h2 .icon { width: 32px; height: 32px; background: var(--blue); color: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+section p { margin-bottom: 16px; color: var(--text); }
+section p:last-child { margin-bottom: 0; }
+
+/* ── Policy tag ── */
+.policy-tag { display: inline-block; background: var(--tag-bg); color: var(--blue); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px; margin-bottom: 18px; border: 1px solid #c5d9ee; }
+
+/* ── Highlight box ── */
+.highlight { background: #fff8ee; border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; padding: 16px 20px; margin: 20px 0; font-size: 14px; color: #5a3a00; }
+.highlight strong { color: var(--accent); }
+
+/* ── Data stat ── */
+.stats { display: flex; gap: 16px; margin: 24px 0; flex-wrap: wrap; }
+.stat { flex: 1; min-width: 160px; background: var(--tag-bg); border-radius: 8px; padding: 18px 20px; text-align: center; }
+.stat .val { font-size: 28px; font-weight: 700; color: var(--blue); line-height: 1; margin-bottom: 4px; }
+.stat .val span { font-size: 16px; }
+.stat .lbl { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+/* ── Conclusion ── */
+.conclusion { background: linear-gradient(135deg, var(--blue) 0%, #0f3356 100%); color: #fff; border-radius: 10px; padding: 40px 44px; margin-bottom: 28px; }
+.conclusion h2 { font-size: 20px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.25); }
+.conclusion p { margin-bottom: 16px; color: rgba(255,255,255,0.9); line-height: 1.9; }
+.conclusion p:last-child { margin-bottom: 0; }
+.conclusion .point { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 18px 22px; margin-bottom: 14px; border-left: 3px solid var(--accent); }
+.conclusion .point .pt-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #fff; }
+.conclusion .point p { font-size: 13px; margin-bottom: 0; color: rgba(255,255,255,0.85); }
+
+/* ── Footer ── */
+footer { text-align: center; font-size: 12px; color: var(--muted); padding: 24px; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  body { padding-top: 48px; }
+  header { padding: 0 0.75rem; height: auto; min-height: 48px; gap: 0.4rem; flex-wrap: nowrap; }
+  .site-title { font-size: 11px; max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
+  .tts-bar { gap: 0.25rem; }
+  .tts-btn { font-size: 0.73rem; padding: 0.2rem 0.6rem; }
+  .tts-stop { font-size: 0.73rem; padding: 0.2rem 0.5rem; }
+  .tts-select { font-size: 0.7rem; max-width: 95px; padding: 0.18rem 0.35rem; }
+  .tts-label { display: none; }
+  nav { top: 48px; padding: 0 12px; }
+  nav ul li a { padding: 12px 10px; font-size: 11px; }
+  .hero { padding: 40px 20px 36px; }
+  .hero h1 { font-size: 20px; }
+  .container { padding: 32px 16px 60px; }
+  section, .overview { padding: 28px 20px; }
+  section p, .overview p, .conclusion p { font-size: 14px; }
+  .layer-grid { grid-template-columns: 1fr; }
+  .conclusion { padding: 28px 24px; }
+  .stats { gap: 10px; }
+  .stat { min-width: 140px; }
+}
+
+
+/* ── report extras ── */
+.layer-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.layer{display:flex;gap:12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.layer.hot{background:#fff8ee;border-color:#f3c99a}
+.layer .ln{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:13px}
+.layer.hot .ln{background:var(--accent)}
+.layer strong{font-size:14px;color:var(--blue)}
+.layer p{font-size:13px;margin:4px 0 0;color:var(--muted);line-height:1.6}
+.table-wrap{overflow-x:auto;margin:16px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:center}
+th{background:var(--blue);color:#fff;font-weight:700}
+td:first-child{text-align:left;font-weight:600;background:var(--bg)}
+th.ro{background:var(--accent)}
+td.ro{background:#fff3e3;font-weight:700;color:#8a4a00}
+p.note{font-size:12px;color:var(--muted)}
+.route{border:1px solid var(--border);border-left:4px solid var(--blue-lt);border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:16px}
+.route-head{font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.route-head .rt{background:var(--blue);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px}
+.route-head .who{margin-left:auto;font-size:11px;color:var(--muted);font-weight:600;background:var(--tag-bg);padding:2px 8px;border-radius:4px}
+.route p{font-size:14px;margin:0}
+ul.clist{list-style:none;margin:0 0 16px}
+ul.clist li{padding:8px 0;border-bottom:1px dashed var(--border);font-size:14px}
+ul.clist li b{display:inline-block;min-width:28px;color:var(--accent)}
+ul.clist.plain li b{min-width:0;color:var(--blue)}
+.chain{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.ch{flex:1 1 110px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;position:relative}
+.ch b{display:block;font-size:13px;color:var(--blue)}
+.ch span{font-size:11px;color:var(--muted);line-height:1.5;display:block}
+.ch.hot{background:#fff8ee;border-color:#f3c99a}
+.ch.hot b{color:var(--accent)}
+.case{border:1px solid var(--border);border-left:4px solid var(--blue-lt);border-radius:0 8px 8px 0;padding:14px 18px;margin-bottom:14px}
+.case-head{font-weight:700;color:var(--blue);margin-bottom:6px}
+.case p{font-size:14px;margin:0}
+table.map td{text-align:left;font-weight:400;background:none}
+table.map td:first-child{font-weight:700;background:var(--bg);white-space:nowrap}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.cmp{border-radius:8px;padding:14px 18px;border:1px solid var(--border)}
+.cmp.old{background:var(--bg)}
+.cmp.new{background:#fff8ee;border-color:#f3c99a}
+.cmp-h{font-weight:700;margin-bottom:6px;color:var(--blue)}
+.cmp.new .cmp-h{color:var(--accent)}
+.cmp ul{margin:0 0 0 1.1em;font-size:14px}
+.cmp li{margin-bottom:4px}
+.pillar,.reason{border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:14px}
+.pillar{border-left:4px solid var(--accent);border-radius:0 8px 8px 0}
+.pl-head,.rs-head{font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;align-items:center;gap:10px;line-height:1.5}
+.pl-no{background:var(--accent);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;flex-shrink:0}
+.rs-no{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.pillar p,.reason p{font-size:14px;margin:0 0 8px}
+.pillar p:last-child,.reason p:last-child{margin-bottom:0}
+p.sub-note{font-size:13px;color:var(--muted);background:var(--bg);padding:8px 12px;border-radius:6px}
+.timeline{border-left:3px solid var(--blue-lt);margin:8px 0 0 8px;padding-left:18px}
+.tl{position:relative;margin-bottom:18px}
+.tl:before{content:'';position:absolute;left:-26px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl-y{font-weight:700;color:var(--accent);font-size:13px}
+.tl-b b{color:var(--blue)}
+.tl-b p{font-size:14px;margin:2px 0 0}
+@media (max-width:640px){.compare{grid-template-columns:1fr}}
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="site-title">介護職の賃金規定要因</div>
+  <div class="tts-bar">
+    <button class="tts-btn" id="tts-btn">▶ 読み上げ</button>
+    <button class="tts-stop" id="tts-stop">■ 停止</button>
+    <select class="tts-select" id="tts-voice"></select>
+    <select class="tts-select" id="tts-rate" style="max-width:80px">
+      <option value="0.5">0.5×</option>
+      <option value="0.75">0.75×</option>
+      <option value="1.0" selected>1.0×</option>
+      <option value="1.25">1.25×</option>
+      <option value="1.5">1.5×</option>
+      <option value="1.75">1.75×</option>
+      <option value="2.0">2.0×</option>
+    </select>
+    <span class="tts-label" id="tts-label"></span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="label">トピックス</div>
+  <h1>介護賃金を他業種並みに<br>抜本的政策転換の提案と論拠</h1>
+  <p class="sub">「このままでは介護が破綻する」という危機認識に立つ提言案｜2026年11月21日時点の公表資料をもとに作成</p>
+</div>
+
+<nav>
+  <ul>
+    <li><a href="#overview">危機</a></li>
+    <li><a href="#s1">漸進策の限界</a></li>
+    <li><a href="#s2">骨格</a></li>
+    <li><a href="#s3">5つの柱</a></li>
+    <li><a href="#s4">財源</a></li>
+    <li><a href="#s5">論拠</a></li>
+    <li><a href="#s6">反論</a></li>
+    <li><a href="#s7">工程表</a></li>
+    <li><a href="#conclusion">総括</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+  <div class="overview" id="overview">
+    <h2>危機の全体像：供給の崩壊はすでに始まっている</h2>
+    <p>介護の危機は「将来の不安」ではなく、すでに数字に表れています。人が集まらず、事業者が倒れ、サービスが消えた地域が出ています。</p>
+    <div class="stats">
+      <div class="stat"><div class="val">8.2<span>万円</span></div><div class="lbl">介護職員と全産業平均（役職者除く）の月額差<br>31.4万円 vs 39.6万円（令和7年）</div></div>
+      <div class="stat"><div class="val">3.76<span>倍</span></div><div class="lbl">介護関係職種の有効求人倍率<br>（全職業1.01倍、令和8年6月）</div></div>
+      <div class="stat"><div class="val">38.3<span>%</span></div><div class="lbl">赤字の介護事業所（令和7年度決算）</div></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="val">176<span>件</span></div><div class="lbl">2025年の介護事業者倒産（過去最多）<br>休廃業・解散は653件</div></div>
+      <div class="stat"><div class="val">100<span>超</span></div><div class="lbl">訪問介護の空白地帯となった自治体</div></div>
+      <div class="stat"><div class="val">57<span>万人</span></div><div class="lbl">2040年度までに追加で必要な介護職員<br>（必要数 約272万人）</div></div>
+    </div>
+    <p>介護職員数は令和5年に約212.6万人と、統計開始以来初めて減少しました。令和6年は前年比487人増とほぼ横ばいです。一方で、厚生労働省の推計では2040年度に約272万人の介護職員が必要とされています。担い手が増えない中で需要は増え続けており、このギャップを埋められなければ、介護保険は「保険料を払っても、サービスを受けられない制度」になります。</p>
+  </div>
+
+  <section id="s1">
+    <h2><span class="icon">⚠</span>なぜ漸進策では足りないか</h2>
+    <div class="policy-tag">現行の処遇改善の限界</div>
+    <p>国はこれまで、処遇改善加算の創設（2012年度）から、特定処遇改善加算、ベースアップ等支援加算、一本化（2024年度）、そして2026年6月の臨時改定と、繰り返し手を打ってきました。2026年度の臨時改定では、介護職員の平均給与額が前年比+16,690円（+5.0%）と大きく伸びました。</p>
+    <p>それでも、差はほとんど縮まっていません。賃金構造基本統計調査で見ると、介護職員と全産業平均の差は、令和6年が8.3万円（30.3万円 vs 38.6万円）、令和7年が8.2万円（31.4万円 vs 39.6万円）です。他産業も春闘で3年連続5%台の賃上げをしているため、介護が5%上げても<strong>追いつくのではなく、離されないだけ</strong>なのです。</p>
+    <div class="table-wrap">
+      <table class="map">
+        <thead><tr><th>限界</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>① 後追い</td><td>介護報酬の改定は原則3年に1回で、他産業の賃金動向と連動しない。上げても次の改定までに再び差が開く</td></tr>
+          <tr><td>② 一時金化</td><td>補正予算の賃上げ補助金は81.5%が一時金で支給され、基本給の底上げにつながりにくい</td></tr>
+          <tr><td>③ 事務の壁</td><td>加算を届け出ない理由の最多は「事務作業が煩雑」（39.3%）。小規模事業所ほど取りこぼす</td></tr>
+          <tr><td>④ 経営の余力なし</td><td>全サービス平均の収支差率は4.3%、特養0.7%、通所介護1.4%。加算以外の自主的な賃上げは期待できない</td></tr>
+          <tr><td>⑤ 負担の行き詰まり</td><td>賃上げ財源を保険料に乗せると、すでに月6,225円の65歳以上の保険料がさらに上がる</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="highlight"><strong>結論：</strong>問題は加算率の大きさではなく、<strong>賃金の決まり方そのもの</strong>にあります。「賃上げ分を加算として事業者に渡し、配分を確認する」という仕組みを続ける限り、介護は他産業の後を追い続けます。</div>
+  </section>
+
+  <section id="s2">
+    <h2><span class="icon">🔄</span>転換案の骨格：「加算で補う」から「賃金を公定する」へ</h2>
+    <div class="policy-tag">提案名（仮）：介護賃金ナショナル・スタンダード</div>
+    <p>提案の核心は、介護従事者の賃金を<strong>事業者の経営努力の結果</strong>ではなく、<strong>国が保障する公定水準</strong>として位置づけ直すことです。保育の公定価格や公務員の俸給表に近い考え方を、介護に持ち込みます。</p>
+    <div class="compare">
+      <div class="cmp old">
+        <div class="cmp-h">現行</div>
+        <ul>
+          <li>報酬はサービス単位で一括して支払う</li>
+          <li>賃金は事業者が決め、加算で上乗せ</li>
+          <li>3年ごとの改定で後追い</li>
+          <li>財源は保険料・公費・利用者負担で按分</li>
+          <li>計画書・実績報告で配分を確認</li>
+        </ul>
+      </div>
+      <div class="cmp new">
+        <div class="cmp-h">転換後</div>
+        <ul>
+          <li>報酬を「人件費部分」と「運営費部分」に分ける</li>
+          <li>人件費部分は国の標準賃金表に基づいて支払う</li>
+          <li>標準賃金は全産業賃金に毎年自動で連動</li>
+          <li>他産業との差を埋める部分は国費で別枠負担</li>
+          <li>賃金データの電子報告で確認し、加算申請は廃止</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2><span class="icon">🏗</span>転換案の5つの柱</h2>
+    <div class="policy-tag">法定目標・報酬構造・財源・確認方法・地域と経営</div>
+
+    <div class="pillar">
+      <div class="pl-head"><span class="pl-no">柱1</span>賃金目標の法定化</div>
+      <p>介護従事者の平均賃金を「全産業平均（役職者を除く）」に一定期間内で到達させることを、法律に明記します。到達状況は毎年、国会に報告し公表します。目標を「努力」ではなく「義務」にすることで、毎回の予算編成で後回しにされることを防ぎます。</p>
+    </div>
+    <div class="pillar">
+      <div class="pl-head"><span class="pl-no">柱2</span>報酬の二階建て化と標準賃金表</div>
+      <p>介護報酬を「人件費部分」と「運営費部分」に分けます。人件費部分は、職種・資格・経験年数に応じた国の<strong>標準賃金表</strong>と配置人員から算定し、事業者に支払います。標準賃金表は、賃金構造基本統計調査や人事院勧告に合わせて<strong>毎年自動で改定</strong>します。運営費部分は、これまでどおり物価等を見て改定します。</p>
+      <p class="sub-note">前例：保育の公定価格は、民間の賃金動向をふまえた人事院勧告に連動して引き上がる仕組みです。診療報酬も2026年度改定で、2年度で各3.2%のベースアップを前提に先行措置をとり、見通しと大きくずれた場合は加減算するとしています。</p>
+    </div>
+    <div class="pillar">
+      <div class="pl-head"><span class="pl-no">柱3</span>「賃金格差解消分」の国費別枠負担</div>
+      <p>標準賃金と現行賃金の差を埋める部分は、保険料や利用者負担に転嫁せず、<strong>国の一般財源による交付金</strong>（仮称：介護賃金保障交付金）で負担します。65歳以上の保険料（月6,225円）や利用者負担を上げずに、賃金だけを引き上げるためです。</p>
+    </div>
+    <div class="pillar">
+      <div class="pl-head"><span class="pl-no">柱4</span>加算申請の廃止と賃金データの電子報告</div>
+      <p>処遇改善加算の計画書・実績報告を廃止し、全事業所に職員ごとの賃金の電子報告（給与計算ソフトから自動出力）を義務づけます。標準賃金を下回った事業者は、人件費部分を減額します。「届け出ないともらえない」仕組みから、「払っていないと減らされる」仕組みに変えることで、事務負担と取りこぼしをなくします。</p>
+    </div>
+    <div class="pillar">
+      <div class="pl-head"><span class="pl-no">柱5</span>地域・経営構造の同時改革</div>
+      <p>地域区分を公務員の地域手当準拠から、介護労働市場の実態（介護職の賃金、求人倍率、住居費）に基づく設定に変えます。中山間地域の小規模事業所には、人件費部分を規模にかかわらず保障する特例を設けます。あわせて、事業者の協働化・大規模化と、人材紹介手数料の規制を進め、運営費部分の効率化を図ります。</p>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2><span class="icon">💴</span>必要な財源の規模（粗い試算）</h2>
+    <div class="policy-tag">試算の前提と限界を明示</div>
+    <div class="stats">
+      <div class="stat"><div class="val">2.0〜2.4<span>兆円</span></div><div class="lbl">介護職員の賃金差を全額埋める場合の年額<br>（法定福利費込みで約2.3〜2.4兆円）</div></div>
+      <div class="stat"><div class="val">12.2<span>兆円</span></div><div class="lbl">2025年度の介護費用総額（過去最高）</div></div>
+      <div class="stat"><div class="val">9.1<span>兆円</span></div><div class="lbl">仕事と介護の両立困難による経済損失（2030年推計）</div></div>
+    </div>
+    <p><strong>計算方法：</strong>介護職員数2,126,227人（令和6年）×月額差7.7〜8.2万円×12か月で、約1.96〜2.09兆円。法定福利費（事業主負担）として15%を加えると、約2.26〜2.41兆円になります。これは2025年度の介護費用総額12兆2,208億円の約2割に相当します。</p>
+    <p><strong>試算の限界：</strong>介護職員数は非常勤を含む実人員のため、全員に月額差をそのまま当てると過大になります。一方、看護職・ケアマネ・事務職など介護職員以外の従事者は含んでいないため、その分は過小です。また、他産業の賃金も上がり続けるため、目標水準は毎年動きます。正式な提言にする際は、常勤換算の職員数と職種別の差で精査が必要です。</p>
+    <div class="highlight"><strong>比較の視点：</strong>年2兆円台の追加負担は小さくありません。しかし、介護の担い手不足は家族介護を増やし、経済産業省は仕事と介護の両立困難による経済損失を2030年に約9.1兆円と推計しています。介護職の賃金は「コスト」であると同時に、現役世代の就業を支える<strong>社会インフラへの投資</strong>です（両者は性質の違う数字のため、単純な損得比較ではなく規模感の比較です）。</div>
+  </section>
+
+  <section id="s5">
+    <h2><span class="icon">✅</span>この案が「筋がよい」論拠</h2>
+    <div class="policy-tag">論拠1〜7</div>
+
+    <div class="reason">
+      <div class="rs-head"><span class="rs-no">1</span>公定価格の産業では、賃金の責任は価格を決める国にある</div>
+      <p>介護報酬は国が決める公定価格で、事業者は価格を上げて賃金原資を作ることができません。介護保険法は、報酬を「サービス提供に要する平均的な費用の額」を勘案して定めるとしています。他産業の賃金が上がり、介護に人が来ないなら、「平均的な費用」そのものが上がっているのです。市場が賃金を調整できない以上、価格を決める主体が賃金水準に責任を持つのが筋です。</p>
+    </div>
+    <div class="reason">
+      <div class="rs-head"><span class="rs-no">2</span>労働市場がすでに「賃金が低すぎる」と示している</div>
+      <p>有効求人倍率3.76倍（全職業1.01倍）、介護職員数の初の減少、ヘルパー不足や求人難による倒産の増加は、現行賃金では必要な人数を確保できないという市場からのシグナルです。「賃金を上げずに人を増やす」選択肢は、もう残っていません。</p>
+    </div>
+    <div class="reason">
+      <div class="rs-head"><span class="rs-no">3</span>漸進策は効果を出しても差を縮められない</div>
+      <p>2026年度の臨時改定で介護職員の平均給与は5.0%上がりましたが、全産業も5%台の賃上げを続けているため、差は8.3万円から8.2万円にしか縮まっていません。「差を一度で埋める」か「連動させて離されない」仕組みがなければ、毎回の補正予算は差を維持するだけで終わります。</p>
+    </div>
+    <div class="reason">
+      <div class="rs-head"><span class="rs-no">4</span>医療・保育との制度間の整合性</div>
+      <p>保育は人事院勧告に連動し、診療報酬は2026年度改定で2年分のベースアップを先行措置し、物価の見通しが外れれば加減算するとしています。同じ公的なケア労働でありながら、介護だけが3年ごとの後追いになっているのは、制度間の不公平です。人材は医療・保育・介護の間で移動するため、介護だけが遅れれば、人材は他分野に流れます。</p>
+    </div>
+    <div class="reason">
+      <div class="rs-head"><span class="rs-no">5</span>財源を国費にするのは、受益と負担の対応として妥当</div>
+      <p>介護サービスが維持されることの受益者は、利用者本人だけではありません。家族介護から解放されて働き続けられる現役世代と企業も受益者です。賃上げ分を65歳以上の保険料（月6,225円）や利用者負担に乗せると、受益の広がりと負担の範囲がずれます。社会全体が受益する部分は、社会全体で負担する一般財源が適しています。</p>
+    </div>
+    <div class="reason">
+      <div class="rs-head"><span class="rs-no">6</span>確実に賃金に届き、事務負担も減る</div>
+      <p>標準賃金表と電子報告で、賃金が実際に支払われたかを直接確認できます。補助金の一時金化（81.5%）や、事務負担による加算の取りこぼし（届け出ない理由の39.3%が事務負担）という、現行制度の二つの弱点を同時に解消できます。</p>
+    </div>
+    <div class="reason">
+      <div class="rs-head"><span class="rs-no">7</span>放置した場合のコストの方が大きい</div>
+      <p>介護事業者の倒産は2025年に176件、休廃業・解散は653件と過去最多で、訪問介護の空白地帯は100自治体を超えました。一度失われた事業所と人材は、すぐには戻りません。サービスが消えれば、家族介護と介護離職が増え、その経済損失は年9兆円規模と推計されています。予防的に賃金を上げる方が、崩壊後に立て直すより安くつきます。</p>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2><span class="icon">⚖</span>想定される反論と応答</h2>
+    <div class="policy-tag">提言の説得力を高めるために</div>
+    <p>この案には有力な反対意見があります。提言では、反論を正面から受け止めたうえで設計で応えることが重要です。</p>
+    <div class="table-wrap">
+      <table class="map">
+        <thead><tr><th>反論</th><th>主な主張</th><th>応答・設計上の工夫</th></tr></thead>
+        <tbody>
+          <tr><td>財政規律</td><td>財政審は、社会保障関係費の伸びを高齢化による増加分に相当する範囲に抑える方針の継続と、保険料負担の抑制を求めている</td><td>介護の賃金差解消は「高齢化の自然増」ではなく制度の構造問題として、別枠の時限目標（到達後は連動のみ）で扱う。段階的に導入し単年度の負担を平準化する</td></tr>
+          <tr><td>効率化が先</td><td>財政審は、協働化・大規模化による業界構造の転換、利用者負担2割の範囲の見直し、軽度者向けサービスの見直しなどの給付の効率化を求めている</td><td>柱5で協働化・大規模化と人材紹介手数料の規制を同時に進める。ただし効率化だけでは8万円の差は埋まらないため、賃金の公定化と並行させる</td></tr>
+          <tr><td>経営の自由度</td><td>標準賃金表は事業者の人事の裁量を狭め、生産性向上の意欲を弱める</td><td>標準賃金は「下限」とし、上回る支払いは自由にする。運営費部分の効率化の成果は事業者に残す</td></tr>
+          <tr><td>賃金以外の要因</td><td>離職理由は人間関係や労働条件も大きく、賃金だけ上げても定着しない</td><td>職場環境の評価はサービス提供体制強化加算側で行う（2027年度改定の方向性と整合）。賃金は「必要条件」として位置づける</td></tr>
+          <tr><td>公平性</td><td>介護だけを特別扱いするのは他の低賃金業種との公平を欠く</td><td>他業種と違い、介護は価格を国が決めており、事業者が自力で賃上げ原資を作れない。公定価格の産業に限った措置である</td></tr>
+          <tr><td>給付の膨張</td><td>人件費の公定化は、サービス量の増加とともに国費を際限なく増やす</td><td>標準賃金の対象を配置基準上の人員に限定する。サービス量の管理は要介護認定と区分支給限度額で引き続き行う</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">財政審の主張の出典：財政制度等審議会の議論の状況（2025年11月、2026年5月）、建議の方向（2026年6月）</p>
+    <div class="highlight"><strong>実証面での未確定事項：</strong>賃金をどれだけ上げると、どれだけ就業者が増え離職が減るか（賃金弾力性）については、本資料では十分なデータを確認できていません。提言を正式化する際は、介護労働実態調査や処遇改善加算の効果検証などで補強が必要です。</div>
+  </section>
+
+  <section id="s7">
+    <h2><span class="icon">🗓</span>工程表（案）</h2>
+    <div class="policy-tag">2027年度改定を起点とした段階導入</div>
+    <div class="timeline">
+      <div class="tl"><div class="tl-y">2027年度</div><div class="tl-b"><b>法定化と準備</b><p>賃金目標を法律に明記。介護賃金保障交付金を創設。賃金の電子報告を開始（加算と並行）。2027年度改定の基本報酬化の議論を、標準賃金表の導入につなげる</p></div></div>
+      <div class="tl"><div class="tl-y">2028〜2029年度</div><div class="tl-b"><b>二階建て報酬への移行</b><p>標準賃金表を公表し、人件費部分を段階的に分離。差の3分の1ずつを毎年交付金で解消。処遇改善加算の申請を廃止し、電子報告に一本化</p></div></div>
+      <div class="tl"><div class="tl-y">2030年度</div><div class="tl-b"><b>目標到達</b><p>介護従事者の平均賃金が全産業平均（役職者除く）に到達。以後は標準賃金表の毎年自動改定で、差が再び開かないように維持</p></div></div>
+      <div class="tl"><div class="tl-y">以後</div><div class="tl-b"><b>検証と見直し</b><p>就業者数・離職率・サービス供給（空白地域数）を毎年検証し、国会に報告</p></div></div>
+    </div>
+  </section>
+
+  <div class="conclusion" id="conclusion">
+    <h2>総括：賃金を「結果」から「前提」へ</h2>
+    <div class="point"><div class="pt-title">① 問題の本質は賃金の決まり方にある</div><p>処遇改善加算と臨時改定は効果を上げましたが、他産業が毎年5%上げる時代に、3年ごとの後追いでは差は縮まりません。8.3万円が8.2万円になったという事実が、それを示しています。</p></div>
+    <div class="point"><div class="pt-title">② 転換の核心は「公定賃金」と「国費別枠」</div><p>介護報酬を人件費部分と運営費部分に分け、人件費部分を全産業賃金に連動する標準賃金表で支払い、差の解消分を国費で負担する。これにより、賃上げを確実にしつつ、高齢者の保険料と利用者負担への転嫁を避けます。</p></div>
+    <div class="point"><div class="pt-title">③ 筋がよい理由は、責任・整合性・費用対効果</div><p>価格を決める国が賃金に責任を持つこと、医療・保育との制度間の整合性、そして崩壊後に立て直すより予防的に投資する方が安いこと。この3点が提言の中心的な論拠です。</p></div>
+    <p>一方で、財政規律、効率化の優先、経営の自由度、他業種との公平性という反対論は根強く、提言ではこれに設計で応える必要があります。年2兆円台という財源規模と、賃金弾力性の実証は、正式な提言の前に精査すべき点です。</p>
+    <p>なお、本資料の数値の一部（令和8年度の処遇状況等調査・経営実態調査）は「案」の段階で、財源の試算は粗い概算です。提言に用いる際は、確定値と精緻な試算で置き換えてください。</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>出典：令和7年賃金構造基本統計調査／介護給付費分科会資料（第263・275回）／令和8年度介護事業経営実態調査（案）／令和8年度介護従事者処遇状況等調査（案）／令和7年度介護給付費等実態統計／介護職員数の推移（令和5・6年分）／令和8年度診療報酬改定資料／連合2026春季生活闘争最終集計／経済産業省 介護分野の取組／財政制度等審議会資料／TSR（企業信用調査会社）倒産・休廃業調査（2026年11月21日時点のWeb調査）</p>
+</footer>
+
+<script>
+(function() {
+  const btn      = document.getElementById('tts-btn');
+  const stopBtn  = document.getElementById('tts-stop');
+  const select   = document.getElementById('tts-voice');
+  const label    = document.getElementById('tts-label');
+  const article  = document.querySelector('.container');
+  if (!btn || !article || !window.speechSynthesis) return;
+
+  const overview   = article.querySelector('.overview');
+  const sections   = article.querySelectorAll('section');
+  const conclusion = article.querySelector('.conclusion');
+  const parts = [];
+  if (overview)    parts.push(overview.innerText);
+  sections.forEach(s => parts.push(s.innerText));
+  if (conclusion)  parts.push(conclusion.innerText);
+  const rawText = parts.length ? parts.join('\n\n') : (article.innerText || article.textContent || '');
+
+  let allVoices = [], chunks = [], resumeIdx = 0, currentIdx = 0;
+  let intentionalStop = false, keepAliveTimer = null, watchdogTimer = null;
+  const PREFER_VOICES = ['七海', '圭太', 'Nanami', 'Keita'];
+
+  function populateSelect(voices) {
+    const preferred = voices.filter(v => v.lang.startsWith('ja') && PREFER_VOICES.some(n => v.name.includes(n)));
+    const allJa     = voices.filter(v => v.lang.startsWith('ja'));
+    const list      = preferred.length ? preferred : allJa.length ? allJa : voices;
+    if (!list.length) { select.style.display = 'none'; return; }
+    select.innerHTML = '';
+    const sorted = [...list.filter(v => v.localService), ...list.filter(v => !v.localService)];
+    sorted.forEach((v, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = (v.localService ? '🔒 ' : '☁ ') + v.name.replace('Microsoft ', '').replace(' - Japanese (Japan)', '');
+      select.appendChild(opt);
+    });
+    allVoices = sorted;
+  }
+  function loadVoices() {
+    const v = speechSynthesis.getVoices();
+    if (v.length) { populateSelect(v); return; }
+    speechSynthesis.addEventListener('voiceschanged', () => populateSelect(speechSynthesis.getVoices()), { once: true });
+  }
+  loadVoices();
+  function getSelectedVoice() { return allVoices[parseInt(select.value)] || null; }
+
+  function cleanText(t) {
+    return t.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').replace(/\s+/g, ' ').trim();
+  }
+  function splitChunks(text) {
+    return text.split(/\n+/).map(s => s.trim()).filter(s => s.length > 0);
+  }
+
+  function startKeepAlive() {
+    stopKeepAlive();
+    keepAliveTimer = setInterval(() => {
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        setTimeout(() => window.speechSynthesis.resume(), 50);
+      }
+    }, 14000);
+  }
+  function stopKeepAlive() { if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; } }
+
+  function armWatchdog(index) {
+    clearWatchdog();
+    watchdogTimer = setTimeout(() => {
+      if (btn.dataset.state === 'playing' && currentIdx === index) {
+        resumeIdx = index + 1; speakFrom(index + 1);
+      }
+    }, 25000);
+  }
+  function clearWatchdog() { if (watchdogTimer) { clearTimeout(watchdogTimer); watchdogTimer = null; } }
+
+  function setIdle() {
+    stopKeepAlive(); clearWatchdog();
+    if (resumeIdx > 0 && resumeIdx < chunks.length) {
+      btn.textContent = '▶ 途中から再開';
+      label.textContent = Math.round(resumeIdx / chunks.length * 100) + '% 地点〜';
+    } else {
+      btn.textContent = '▶ 読み上げ'; label.textContent = '';
+    }
+    btn.classList.remove('playing'); btn.dataset.state = 'idle'; stopBtn.style.display = 'none';
+  }
+
+  function speakFrom(index) {
+    clearWatchdog();
+    if (intentionalStop || index >= chunks.length) { if (!intentionalStop) resumeIdx = 0; setIdle(); return; }
+    currentIdx = index;
+    const voice  = getSelectedVoice();
+    const rateVal = parseFloat((document.getElementById('tts-rate') || {}).value || '1.0');
+    const text   = cleanText(chunks[index]);
+    if (!text) { resumeIdx = index + 1; speakFrom(index + 1); return; }
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'ja-JP'; utt.rate = rateVal;
+    if (voice) utt.voice = voice;
+    let done = false;
+    utt.addEventListener('end', () => {
+      if (done || intentionalStop) return;
+      done = true; clearWatchdog(); resumeIdx = index + 1; speakFrom(index + 1);
+    });
+    utt.addEventListener('error', (e) => {
+      if (done) return;
+      if (intentionalStop) { done = true; return; }
+      if (e.error === 'interrupted' || e.error === 'canceled') {
+        setTimeout(() => { if (!done && !intentionalStop && btn.dataset.state === 'playing') speakFrom(index); }, 250);
+        return;
+      }
+      done = true; clearWatchdog(); resumeIdx = index; setIdle();
+    });
+    window.speechSynthesis.speak(utt);
+    armWatchdog(index);
+  }
+
+  function startSpeech(fromIndex) {
+    intentionalStop = false;
+    chunks = splitChunks(rawText);
+    window.speechSynthesis.cancel();
+    setTimeout(() => {
+      if (intentionalStop) return;
+      const voice = getSelectedVoice();
+      btn.textContent = '⏸ 一時停止'; btn.classList.add('playing');
+      btn.dataset.state = 'playing'; stopBtn.style.display = 'inline-flex';
+      label.textContent = voice && voice.localService ? 'ローカル' : voice ? 'クラウド' : '';
+      startKeepAlive(); speakFrom(fromIndex);
+    }, 300);
+  }
+
+  btn.addEventListener('click', () => {
+    const state = btn.dataset.state || 'idle';
+    if (state === 'idle') { startSpeech(resumeIdx); }
+    else if (state === 'playing') {
+      window.speechSynthesis.pause(); btn.textContent = '▶ 再開';
+      btn.classList.remove('playing'); btn.dataset.state = 'paused';
+    } else {
+      window.speechSynthesis.resume(); btn.textContent = '⏸ 一時停止';
+      btn.classList.add('playing'); btn.dataset.state = 'playing';
+    }
+  });
+  stopBtn.addEventListener('click', () => {
+    intentionalStop = true; resumeIdx = 0;
+    stopKeepAlive(); clearWatchdog(); window.speechSynthesis.cancel(); setIdle();
+  });
+
+  /* ── テキスト選択 → ここから読み上げ ── */
+  let selTip = null;
+  function getOrCreateTip() {
+    if (selTip) return selTip;
+    selTip = document.createElement('button');
+    selTip.textContent = '▶ ここから読み上げ';
+    Object.assign(selTip.style, {
+      position: 'fixed', zIndex: '9999', background: '#1a56a0', color: '#fff',
+      border: 'none', borderRadius: '6px', padding: '6px 14px', fontSize: '13px',
+      cursor: 'pointer', display: 'none', boxShadow: '0 2px 10px rgba(0,0,0,0.35)', whiteSpace: 'nowrap'
+    });
+    document.body.appendChild(selTip);
+    return selTip;
+  }
+  function hideTip() { if (selTip) selTip.style.display = 'none'; }
+  function chunkIndexFromSelection(sel) {
+    if (!chunks.length) chunks = splitChunks(rawText);
+    const range = sel.getRangeAt(0);
+    let node = range.startContainer;
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+    const BLOCK = new Set(['P','H1','H2','H3','H4','H5','H6','LI','BLOCKQUOTE','TD','TH']);
+    while (node && node !== article) {
+      if (node.nodeType === 1 && BLOCK.has(node.tagName)) break;
+      node = node.parentNode;
+    }
+    const blockText = (node && node !== article ? (node.innerText || node.textContent || '') : sel.toString()).trim();
+    const key = blockText.substring(0, 40).replace(/\s+/g, ' ');
+    for (let i = 0; i < chunks.length; i++) {
+      if (chunks[i].substring(0, 40).replace(/\s+/g, ' ') === key || chunks[i].includes(key.substring(0, 20))) return i;
+    }
+    return 0;
+  }
+  document.addEventListener('mouseup', (e) => {
+    if (e.target === selTip) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.toString().trim()) { hideTip(); return; }
+    try { if (!article.contains(sel.getRangeAt(0).commonAncestorContainer)) { hideTip(); return; } }
+    catch { hideTip(); return; }
+    chunks = splitChunks(rawText);
+    const idx = chunkIndexFromSelection(sel);
+    const tip = getOrCreateTip();
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    tip.style.left = Math.max(4, Math.min(rect.left, window.innerWidth - 220)) + 'px';
+    tip.style.top  = (rect.top - 44) + 'px';
+    tip.style.display = 'block';
+    tip.onclick = () => { hideTip(); window.getSelection().removeAllRanges(); resumeIdx = idx; startSpeech(idx); };
+  });
+  document.addEventListener('mousedown', (e) => { if (selTip && e.target !== selTip) hideTip(); });
+  document.addEventListener('scroll', hideTip, { passive: true });
+  window.addEventListener('beforeunload', () => window.speechSynthesis.cancel());
+})();
+
+</script>
+</body>
+</html>
