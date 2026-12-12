@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PMBOKガイド第8版 やさしい要点整理</title>
+  <style>
+:root {
+  --blue:    #1a4f7a;
+  --blue-lt: #2d7ab5;
+  --accent:  #e8811a;
+  --bg:      #f5f7fa;
+  --white:   #ffffff;
+  --text:    #1e2832;
+  --muted:   #5a6472;
+  --border:  #dde3ea;
+  --tag-bg:  #e8f0f9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.85;
+  padding-top: 56px;
+}
+
+/* ── Fixed top bar ── */
+header {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 56px;
+  background: linear-gradient(135deg, var(--blue) 0%, #0f3356 100%);
+  color: #fff;
+  display: flex; align-items: center;
+  padding: 0 24px; gap: 1rem;
+  z-index: 200;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.site-title { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.9); white-space: nowrap; flex-shrink: 0; }
+
+/* ── TTS bar ── */
+.tts-bar { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
+.tts-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.9rem; border-radius: 99px; border: 1.5px solid rgba(200,214,232,0.5); background: transparent; color: #c8d6e8; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border-color .2s; white-space: nowrap; }
+.tts-btn:hover { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.6); }
+.tts-btn.playing { background: rgba(255,255,255,0.18); color: #fff; border-color: rgba(255,255,255,0.7); }
+.tts-stop { display: none; align-items: center; padding: 0.3rem 0.75rem; border-radius: 99px; border: 1.5px solid rgba(200,214,232,0.3); background: transparent; color: #c8d6e8; font-size: 0.82rem; cursor: pointer; white-space: nowrap; }
+.tts-select { padding: 0.28rem 0.6rem; border-radius: 99px; border: 1.5px solid rgba(200,214,232,0.3); background: rgba(255,255,255,0.08); color: #c8d6e8; font-size: 0.8rem; cursor: pointer; max-width: 200px; }
+.tts-label { font-size: 0.75rem; color: rgba(200,214,232,0.7); white-space: nowrap; }
+
+/* ── Hero ── */
+.hero { background: linear-gradient(135deg, var(--blue) 0%, #0f3356 100%); color: #fff; padding: 56px 40px 48px; text-align: center; }
+.hero .label { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; font-size: 11px; letter-spacing: .1em; padding: 4px 12px; margin-bottom: 20px; text-transform: uppercase; }
+.hero h1 { font-size: 26px; font-weight: 700; line-height: 1.4; margin-bottom: 12px; }
+.hero p.sub { font-size: 13px; color: rgba(255,255,255,0.7); }
+
+/* ── Nav ── */
+nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 40px; position: sticky; top: 56px; z-index: 100; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0; list-style: none; max-width: 1000px; margin: 0 auto; }
+nav ul li a { display: block; padding: 14px 16px; font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; white-space: nowrap; }
+nav ul li a:hover { color: var(--blue-lt); border-bottom-color: var(--blue-lt); }
+
+/* ── Layout ── */
+.container { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+
+/* ── Overview card ── */
+.overview { background: var(--white); border-radius: 10px; border: 1px solid var(--border); padding: 36px 40px; margin-bottom: 48px; }
+.overview h2 { font-size: 20px; font-weight: 700; color: var(--blue); margin-bottom: 16px; }
+.overview p { margin-bottom: 14px; color: var(--text); }
+
+/* ── Section ── */
+section { background: var(--white); border-radius: 10px; border: 1px solid var(--border); padding: 36px 40px; margin-bottom: 28px; scroll-margin-top: 56px; }
+section h2 { font-size: 19px; font-weight: 700; color: var(--blue); padding-bottom: 12px; border-bottom: 2px solid var(--blue); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+section h2 .icon { width: 32px; height: 32px; background: var(--blue); color: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+section p { margin-bottom: 16px; color: var(--text); }
+section p:last-child { margin-bottom: 0; }
+
+/* ── Policy tag ── */
+.policy-tag { display: inline-block; background: var(--tag-bg); color: var(--blue); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px; margin-bottom: 18px; border: 1px solid #c5d9ee; }
+
+/* ── Highlight box ── */
+.highlight { background: #fff8ee; border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; padding: 16px 20px; margin: 20px 0; font-size: 14px; color: #5a3a00; }
+.highlight strong { color: var(--accent); }
+
+/* ── Data stat ── */
+.stats { display: flex; gap: 16px; margin: 24px 0; flex-wrap: wrap; }
+.stat { flex: 1; min-width: 160px; background: var(--tag-bg); border-radius: 8px; padding: 18px 20px; text-align: center; }
+.stat .val { font-size: 28px; font-weight: 700; color: var(--blue); line-height: 1; margin-bottom: 4px; }
+.stat .val span { font-size: 16px; }
+.stat .lbl { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+/* ── Conclusion ── */
+.conclusion { background: linear-gradient(135deg, var(--blue) 0%, #0f3356 100%); color: #fff; border-radius: 10px; padding: 40px 44px; margin-bottom: 28px; }
+.conclusion h2 { font-size: 20px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.25); }
+.conclusion p { margin-bottom: 16px; color: rgba(255,255,255,0.9); line-height: 1.9; }
+.conclusion p:last-child { margin-bottom: 0; }
+.conclusion .point { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 18px 22px; margin-bottom: 14px; border-left: 3px solid var(--accent); }
+.conclusion .point .pt-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #fff; }
+.conclusion .point p { font-size: 13px; margin-bottom: 0; color: rgba(255,255,255,0.85); }
+
+/* ── Footer ── */
+footer { text-align: center; font-size: 12px; color: var(--muted); padding: 24px; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  body { padding-top: 48px; }
+  header { padding: 0 0.75rem; height: auto; min-height: 48px; gap: 0.4rem; flex-wrap: nowrap; }
+  .site-title { font-size: 11px; max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
+  .tts-bar { gap: 0.25rem; }
+  .tts-btn { font-size: 0.73rem; padding: 0.2rem 0.6rem; }
+  .tts-stop { font-size: 0.73rem; padding: 0.2rem 0.5rem; }
+  .tts-select { font-size: 0.7rem; max-width: 95px; padding: 0.18rem 0.35rem; }
+  .tts-label { display: none; }
+  nav { top: 48px; padding: 0 12px; }
+  nav ul li a { padding: 12px 10px; font-size: 11px; }
+  .hero { padding: 40px 20px 36px; }
+  .hero h1 { font-size: 20px; }
+  .container { padding: 32px 16px 60px; }
+  section, .overview { padding: 28px 20px; }
+  section p, .overview p, .conclusion p { font-size: 14px; }
+  .layer-grid { grid-template-columns: 1fr; }
+  .conclusion { padding: 28px 24px; }
+  .stats { gap: 10px; }
+  .stat { min-width: 140px; }
+}
+
+
+/* ── Extra components ── */
+.overview p.note { font-size: 12px; color: var(--muted); }
+ul.list { margin: 0 0 16px 1.2em; }
+ul.list li { margin-bottom: 8px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 20px 0; }
+.card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; position: relative; }
+.card .num { position: absolute; top: 14px; right: 16px; font-size: 22px; font-weight: 700; color: #c5d9ee; }
+.card .ct { font-weight: 700; color: var(--blue); font-size: 15px; }
+.card .en { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.card p { font-size: 13.5px; margin-bottom: 8px; }
+.ex { font-size: 12.5px !important; color: #5a3a00; background: #fff8ee; border-radius: 4px; padding: 6px 10px; }
+.table-wrap { overflow-x: auto; margin: 16px 0 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { background: var(--blue); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; }
+td { border-bottom: 1px solid var(--border); padding: 10px 12px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--bg); }
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 20px 0; }
+.step { background: var(--tag-bg); border-radius: 8px; padding: 14px 12px; border-top: 4px solid var(--blue-lt); }
+.step .sn { font-weight: 700; color: var(--blue); font-size: 14px; margin-bottom: 6px; }
+.step p { font-size: 12.5px; margin-bottom: 8px; line-height: 1.7; }
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="site-title">PMBOK</div>
+  <div class="tts-bar">
+    <button class="tts-btn" id="tts-btn">▶ 読み上げ</button>
+    <button class="tts-stop" id="tts-stop">■ 停止</button>
+    <select class="tts-select" id="tts-voice"></select>
+    <select class="tts-select" id="tts-rate" style="max-width:80px">
+      <option value="0.5">0.5×</option>
+      <option value="0.75">0.75×</option>
+      <option value="1.0" selected>1.0×</option>
+      <option value="1.25">1.25×</option>
+      <option value="1.5">1.5×</option>
+      <option value="1.75">1.75×</option>
+      <option value="2.0">2.0×</option>
+    </select>
+    <span class="tts-label" id="tts-label"></span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="label">トピックス</div>
+  <h1>PMBOKガイド第8版 やさしい要点整理</h1>
+  <p class="sub">プロジェクトマネジメント未経験の人向け｜PMI公式情報と公開解説をもとに整理（2026年12月）</p>
+</div>
+
+<nav>
+  <ul>
+    <li><a href="#overview">全体像</a></li>
+    <li><a href="#changes">何が変わった</a></li>
+    <li><a href="#principles">6つの原則</a></li>
+    <li><a href="#domains">7つの領域</a></li>
+    <li><a href="#focus">5つのフォーカスエリア</a></li>
+    <li><a href="#tailoring">テーラリング</a></li>
+    <li><a href="#new">AI・PMO・調達</a></li>
+    <li><a href="#pmp">PMP資格</a></li>
+    <li><a href="#conclusion">総括</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+  <div class="overview" id="overview">
+    <h2>全体像：PMBOKってそもそも何？</h2>
+    <p>「プロジェクト」とは、<strong>始まりと終わりがあり、何か新しいものを生み出すための一時的な取り組み</strong>のことです。新しいシステムを作る、ビルを建てる、地域のお祭りを初めて開く、引っ越しをする――どれもプロジェクトです。毎日同じことを繰り返す「定常業務」とはここが違います。</p>
+    <p>「プロジェクトマネジメント（PM）」は、そのプロジェクトを、限られたお金・時間・人で、関係者が喜ぶ結果にたどり着かせるための技術です。PMBOK（ピンボック）は、そのPMの知識を体系的にまとめた<strong>世界標準の教科書</strong>で、米国のPMI（プロジェクトマネジメント協会）が発行しています。第8版は2025年11月に英語版が発行され、PMIは世界中の実務家の声と4万8千件を超えるデータに基づく改訂だと説明しています。</p>
+    <div class="stats">
+      <div class="stat"><div class="val">6<span>つ</span></div><div class="lbl">原則<br>＝なぜ（心がまえ）</div></div>
+      <div class="stat"><div class="val">7<span>つ</span></div><div class="lbl">パフォーマンス領域<br>＝何を（見る分野）</div></div>
+      <div class="stat"><div class="val">5<span>つ</span></div><div class="lbl">フォーカスエリア<br>＝いつ（段階）</div></div>
+      <div class="stat"><div class="val">40<span>個</span></div><div class="lbl">プロセス<br>＝どうやって（選んで使う）</div></div>
+    </div>
+    <p>この資料では、「町内会で初めて夏祭りを開く」という身近な例を使いながら、それぞれを説明します。</p>
+    <p class="note">※原典ではなく、PMI公式の紹介ページと研修機関・書店などの公開情報からまとめたものです。原則などの日本語名はこの資料での仮訳です。</p>
+  </div>
+
+  <section id="changes">
+    <h2><span class="icon">🔄</span>第8版で何が変わったのか</h2>
+    <div class="policy-tag">第6版 → 第7版 → 第8版の流れ</div>
+    <p>PMBOKは長い間、「47〜49個のプロセス」と「10の知識エリア」を中心にした、いわば<strong>手順書型</strong>の教科書でした（第6版まで）。</p>
+    <p>2021年の第7版は大きく方向転換し、手順をほぼ外して「12の原則」と「8つのパフォーマンス領域」という<strong>考え方中心</strong>の本になりました。アジャイルなど多様な進め方に対応するためでしたが、現場からは「考え方はわかったが、実際に何をすればいいのかわからない」という声が多く出ました。</p>
+    <p>第8版は、<strong>第7版の「考え方」を土台として残したまま、「具体的な手順」を柔軟な形で戻した</strong>版です。</p>
+    <ul class="list">
+      <li>原則を12から<strong>6つ</strong>に絞り込み、重複をなくした</li>
+      <li>パフォーマンス領域を8から<strong>7つ</strong>にし、「ガバナンス」「財務」など会社で使われている管理分野の名前にそろえた</li>
+      <li>かつての「プロセス群」を<strong>5つのフォーカスエリア</strong>として復活させた</li>
+      <li><strong>40個のプロセス</strong>を、「必ず守るルール」ではなく「参考になるガイド」として戻した</li>
+      <li><strong>AI、PMO、調達</strong>の説明を拡充した</li>
+    </ul>
+    <div class="highlight"><strong>ポイント：</strong>第8版は「考え方か、手順か」の二択をやめ、両方をつなげた版です。初めて学ぶ人にとっては、第7版より「何をすればいいか」が見えやすくなりました。</div>
+  </section>
+
+  <section id="principles">
+    <h2><span class="icon">🧭</span>6つの原則：PMの「心がまえ」</h2>
+    <div class="policy-tag">Principles ＝ なぜ</div>
+    <p>原則は、どんなプロジェクトでも共通する<strong>行動の指針</strong>です。「こうしなさい」ではなく、「こう考えて判断しよう」と示します。</p>
+    <div class="cards">
+      <div class="card"><div class="num">1</div><div class="ct">全体を見渡す</div><div class="en">Adopt a Holistic View</div><p>自分のプロジェクトだけでなく、その決定が組織全体やまわりにどう影響するかを考える。</p><p class="ex">例：お祭りの日に近くで運動会がないか、商店街に影響しないかも確認する。</p></div>
+      <div class="card"><div class="num">2</div><div class="ct">価値に集中する</div><div class="en">Focus on Value</div><p>「作業を終えたか」ではなく、「関係者にとって意味のある成果が出たか」で成功を測る。</p><p class="ex">例：屋台を10店出せたかより、住民が楽しみ、つながりが深まったかを重視。</p></div>
+      <div class="card"><div class="num">3</div><div class="ct">品質を組み込む</div><div class="en">Embed Quality</div><p>最後にまとめて検査するのではなく、進め方の中に最初から品質を作り込む。</p><p class="ex">例：食中毒を防ぐ衛生ルールを準備段階から屋台に共有する。</p></div>
+      <div class="card"><div class="num">4</div><div class="ct">責任あるリーダーになる</div><div class="en">Be an Accountable Leader</div><p>決定とチームの結果に責任を持ち、倫理的にふるまう。預かったお金や信頼を大切に扱う。</p><p class="ex">例：会費の使い道を記録し、問題が起きたら自分で説明する。</p></div>
+      <div class="card"><div class="num">5</div><div class="ct">持続可能性を取り入れる</div><div class="en">Integrate Sustainability</div><p>環境・経済・社会への影響を、あらゆる判断の中で考える。</p><p class="ex">例：使い捨て容器を減らし、来年も続けられる体制にする。</p></div>
+      <div class="card"><div class="num">6</div><div class="ct">力を発揮できるチームをつくる</div><div class="en">Build an Empowered Culture</div><p>協力・信頼・心理的安全性を育て、メンバーが自分で動けるようにする。</p><p class="ex">例：若手ボランティアの企画案を頭ごなしに否定せず任せてみる。</p></div>
+    </div>
+    <div class="highlight"><strong>ポイント：</strong>「持続可能性」を正面から原則に入れたことは、「納期と予算を守れば成功」という時代が終わりつつあることを示しています。</div>
+  </section>
+
+  <section id="domains">
+    <h2><span class="icon">🗂️</span>7つのパフォーマンス領域：PMが「見る分野」</h2>
+    <div class="policy-tag">Performance Domains ＝ 何を</div>
+    <p>パフォーマンス領域は、PMが<strong>目を配るべき7つの分野</strong>です。順番に進むものではなく、プロジェクト中ずっと同時に関わり合っています。</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>領域</th><th>何を扱うか</th><th>夏祭りの例</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ガバナンス</strong></td><td>誰が何を決めるか、ルールや組織方針との整合</td><td>役員会で何を承認するか、警察への届け出</td></tr>
+        <tr><td><strong>スコープ</strong></td><td>どこまでやるか（範囲）と、求める品質</td><td>盆踊りはやるが花火はやらない</td></tr>
+        <tr><td><strong>スケジュール</strong></td><td>期限、作業の順番、段取りの調整</td><td>テント手配→設営→リハーサルの日程</td></tr>
+        <tr><td><strong>財務</strong></td><td>予算、費用の管理、お金の使い道の判断</td><td>会費・協賛金と、屋台・音響の支出</td></tr>
+        <tr><td><strong>ステークホルダー</strong></td><td>関係者と関わり、共通理解と協力を築く</td><td>住民、商店街、学校、警察への説明</td></tr>
+        <tr><td><strong>資源</strong></td><td>人・物・道具・施設の計画と管理</td><td>ボランティアの人数、テント、会場</td></tr>
+        <tr><td><strong>リスク</strong></td><td>不確かなこと、脅威と好機への備え</td><td>雨天時の対応、熱中症対策、集客増</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>第7版の領域（チーム、開発アプローチ、計画、測定、不確かさ など）とは名前も分け方も大きく変わりました。経営層や他部門でも通じる言葉に寄せたことで、組織の中で話を通しやすくする狙いがあると考えられます。</p>
+    <div class="highlight"><strong>補足：</strong>第6版までの「知識エリア」（コスト、品質、コミュニケーション等）がそのまま復活したわけではなく、その中身が7つの領域とプロセスに溶け込んだ形です。</div>
+  </section>
+
+  <section id="focus">
+    <h2><span class="icon">⏱️</span>5つのフォーカスエリアと40のプロセス</h2>
+    <div class="policy-tag">Focus Areas ＝ いつ ／ Processes ＝ どうやって</div>
+    <p>フォーカスエリアは、プロジェクトの<strong>始まりから終わりまでの流れ</strong>を5つに分けたものです。第6版までの「プロセス群」を現代的に作り直したものです。</p>
+    <div class="flow">
+      <div class="step"><div class="sn">1 立ち上げ</div><p>目的やビジョンを定め、組織の方針とつなげる。</p><p class="ex">なぜ夏祭りをやるのかを決め、開催を承認してもらう。</p></div>
+      <div class="step"><div class="sn">2 計画</div><p>進め方・見積もり・リスク・決め方のルールを整える。</p><p class="ex">予算・日程・担当・雨天時の対応を決める。</p></div>
+      <div class="step"><div class="sn">3 実行</div><p>チームと関係者をまとめ、作業を進めて目標をめざす。</p><p class="ex">屋台の手配、チラシ配り、当日の運営。</p></div>
+      <div class="step"><div class="sn">4 監視・コントロール</div><p>進み具合を追い、変更に対応し、計画とのずれを直す。</p><p class="ex">予算の使いすぎや準備の遅れを毎週確認。</p></div>
+      <div class="step"><div class="sn">5 終結</div><p>成果を仕上げ、教訓をまとめ、価値が生まれたかを確かめる。</p><p class="ex">会計報告と、「来年はこうしよう」の反省会。</p></div>
+    </div>
+    <p><strong>領域が「何を」、フォーカスエリアが「いつ」</strong>を表す、と覚えると整理しやすくなります。たとえば「リスク」の仕事は、計画の段階でも実行の段階でも発生します。</p>
+    <p>7つの領域の中には合計<strong>40個のプロセス</strong>があり、それぞれ「何を材料に（入力）、どんな手法で（ツールと技法）、何を生み出すか（出力）」が示されています。これらは<strong>「全部やらなければならない」ものではありません</strong>。小さなプロジェクトなら必要なものだけを選んで、軽く使えばよいのです。</p>
+  </section>
+
+  <section id="tailoring">
+    <h2><span class="icon">✂️</span>テーラリング：自分のプロジェクトに合わせて仕立てる</h2>
+    <div class="policy-tag">Tailoring</div>
+    <p>第8版全体を通じて強調されているのが<strong>テーラリング</strong>です。洋服を体に合わせて仕立てるように、PMのやり方を、プロジェクトの進め方・複雑さ・状況に合わせて調整することを指します。</p>
+    <p>プロジェクトの進め方には大きく3つあり、第8版はどれにも使えるように作られています。</p>
+    <ul class="list">
+      <li><strong>予測型（ウォーターフォール）</strong>：最初にしっかり計画し、その通りに進める。建物の建設などに向く。</li>
+      <li><strong>適応型（アジャイル）</strong>：短い期間で作っては見直し、少しずつ完成に近づける。アプリ開発などに向く。</li>
+      <li><strong>ハイブリッド型</strong>：両方を組み合わせる。</li>
+    </ul>
+    <div class="highlight"><strong>ポイント：</strong>「PMBOK＝お役所的な重い手順」というイメージは、第8版にはあてはまりません。「型を知ったうえで、自分に必要な分だけ使う」のが基本姿勢です。</div>
+  </section>
+
+  <section id="new">
+    <h2><span class="icon">🤖</span>新しく厚くなったテーマ：AI・PMO・調達</h2>
+    <div class="policy-tag">拡充されたトピック</div>
+    <ul class="list">
+      <li><strong>AI（人工知能）</strong>：PMでの使いどころ、責任ある使い方、倫理。AIをPMの文脈で本格的に扱うのは今回が初めてです。</li>
+      <li><strong>PMO（プロジェクトマネジメント・オフィス）</strong>：組織の中でPMを支援・統括する部門の価値、種類、組織の形。</li>
+      <li><strong>調達</strong>：自分たちで作るか外から買うかの判断、調達の戦略、入札、業者の選び方、契約の種類。</li>
+    </ul>
+    <p>AIを入れたことで、「AIに任せられる作業」と「人間のPMが判断すべきこと」を考える土台ができました。調達の拡充は、外部の会社と組んで進めるプロジェクトが増えている現実を反映しています。</p>
+  </section>
+
+  <section id="pmp">
+    <h2><span class="icon">🎓</span>資格（PMP）との関係と、日本での状況</h2>
+    <div class="policy-tag">PMP試験・国内動向</div>
+    <p>PMBOKは国際資格<strong>PMP（プロジェクトマネジメント・プロフェッショナル）</strong>と深い関係があります。ただし試験はPMBOKだけから出るのではなく、PMIの「試験内容の概要（ECO）」に沿って作られます。2026年7月9日から新しいECOによる試験に切り替わりました。</p>
+    <div class="stats">
+      <div class="stat"><div class="val">240<span>分</span></div><div class="lbl">試験時間</div></div>
+      <div class="stat"><div class="val">170<span>問</span></div><div class="lbl">採点対象の問題数</div></div>
+      <div class="stat"><div class="val">約6<span>割</span></div><div class="lbl">アジャイル・ハイブリッドの内容</div></div>
+    </div>
+    <p>配点は「人（People）」33%・「プロセス」41%・「ビジネス環境」26%とされます。日本では、第8版に対応したPMP対策書が2026年10月に出版されるなど、学習環境が整いつつあります。なお第7版は、PMIでの配布・販売が2026年7月8日で終了しています。</p>
+  </section>
+
+  <div class="conclusion" id="conclusion">
+    <h2>総括：PM未経験者が押さえるべきこと</h2>
+    <div class="point"><div class="pt-title">① 第8版は「考え方」と「手順」の橋渡し</div><p>「なぜ（6原則）→何を（7領域）→いつ（5フォーカスエリア）→どうやって（40プロセス）」の4層で理解すると、全体がつながって見えます。</p></div>
+    <div class="point"><div class="pt-title">② ゴールは「終わらせること」ではなく「価値を生むこと」</div><p>成功の基準が「納期・予算どおり」から、「関係者や社会にとって意味があったか」へ広がっています。</p></div>
+    <div class="point"><div class="pt-title">③ 全部やる必要はない</div><p>40のプロセスはチェックリストではなく道具箱です。まずは「目的を決める」「範囲を決める」「関係者と話す」「リスクに備える」「終わったら振り返る」という基本から使えます。</p></div>
+    <div class="point"><div class="pt-title">④ 残る問い</div><p>ウェブ上には「第8版も12の原則を引き継いでいる」とする記述もあり、情報が一部食い違っています（PMI公式は6原則と明記）。40プロセスの正式な一覧と日本語の正式な訳語は、原典で確認するのがおすすめです。</p></div>
+  </div>
+
+</div>
+
+<footer>
+  <p>情報源：PMI公式サイト（PMBOK Guide 製品ページ）、The University of Sydney CCE、4PMTI、Project Management Academy、Learning Tree、Tallyfy、Graduate School USA、Barnes &amp; Noble・丸善ジュンク堂の書誌情報（2026年12月閲覧）</p>
+</footer>
+
+<script>
+(function() {
+  const btn      = document.getElementById('tts-btn');
+  const stopBtn  = document.getElementById('tts-stop');
+  const select   = document.getElementById('tts-voice');
+  const label    = document.getElementById('tts-label');
+  const article  = document.querySelector('.container');
+  if (!btn || !article || !window.speechSynthesis) return;
+
+  const overview   = article.querySelector('.overview');
+  const sections   = article.querySelectorAll('section');
+  const conclusion = article.querySelector('.conclusion');
+  const parts = [];
+  if (overview)    parts.push(overview.innerText);
+  sections.forEach(s => parts.push(s.innerText));
+  if (conclusion)  parts.push(conclusion.innerText);
+  const rawText = parts.length ? parts.join('\n\n') : (article.innerText || article.textContent || '');
+
+  let allVoices = [], chunks = [], resumeIdx = 0, currentIdx = 0;
+  let intentionalStop = false, keepAliveTimer = null, watchdogTimer = null;
+  const PREFER_VOICES = ['七海', '圭太', 'Nanami', 'Keita'];
+
+  function populateSelect(voices) {
+    const preferred = voices.filter(v => v.lang.startsWith('ja') && PREFER_VOICES.some(n => v.name.includes(n)));
+    const allJa     = voices.filter(v => v.lang.startsWith('ja'));
+    const list      = preferred.length ? preferred : allJa.length ? allJa : voices;
+    if (!list.length) { select.style.display = 'none'; return; }
+    select.innerHTML = '';
+    const sorted = [...list.filter(v => v.localService), ...list.filter(v => !v.localService)];
+    sorted.forEach((v, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = (v.localService ? '🔒 ' : '☁ ') + v.name.replace('Microsoft ', '').replace(' - Japanese (Japan)', '');
+      select.appendChild(opt);
+    });
+    allVoices = sorted;
+  }
+  function loadVoices() {
+    const v = speechSynthesis.getVoices();
+    if (v.length) { populateSelect(v); return; }
+    speechSynthesis.addEventListener('voiceschanged', () => populateSelect(speechSynthesis.getVoices()), { once: true });
+  }
+  loadVoices();
+  function getSelectedVoice() { return allVoices[parseInt(select.value)] || null; }
+
+  function cleanText(t) {
+    return t.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').replace(/\s+/g, ' ').trim();
+  }
+  function splitChunks(text) {
+    return text.split(/\n+/).map(s => s.trim()).filter(s => s.length > 0);
+  }
+
+  function startKeepAlive() {
+    stopKeepAlive();
+    keepAliveTimer = setInterval(() => {
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        setTimeout(() => window.speechSynthesis.resume(), 50);
+      }
+    }, 14000);
+  }
+  function stopKeepAlive() { if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; } }
+
+  function armWatchdog(index) {
+    clearWatchdog();
+    watchdogTimer = setTimeout(() => {
+      if (btn.dataset.state === 'playing' && currentIdx === index) {
+        resumeIdx = index + 1; speakFrom(index + 1);
+      }
+    }, 25000);
+  }
+  function clearWatchdog() { if (watchdogTimer) { clearTimeout(watchdogTimer); watchdogTimer = null; } }
+
+  function setIdle() {
+    stopKeepAlive(); clearWatchdog();
+    if (resumeIdx > 0 && resumeIdx < chunks.length) {
+      btn.textContent = '▶ 途中から再開';
+      label.textContent = Math.round(resumeIdx / chunks.length * 100) + '% 地点〜';
+    } else {
+      btn.textContent = '▶ 読み上げ'; label.textContent = '';
+    }
+    btn.classList.remove('playing'); btn.dataset.state = 'idle'; stopBtn.style.display = 'none';
+  }
+
+  function speakFrom(index) {
+    clearWatchdog();
+    if (intentionalStop || index >= chunks.length) { if (!intentionalStop) resumeIdx = 0; setIdle(); return; }
+    currentIdx = index;
+    const voice  = getSelectedVoice();
+    const rateVal = parseFloat((document.getElementById('tts-rate') || {}).value || '1.0');
+    const text   = cleanText(chunks[index]);
+    if (!text) { resumeIdx = index + 1; speakFrom(index + 1); return; }
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'ja-JP'; utt.rate = rateVal;
+    if (voice) utt.voice = voice;
+    let done = false;
+    utt.addEventListener('end', () => {
+      if (done || intentionalStop) return;
+      done = true; clearWatchdog(); resumeIdx = index + 1; speakFrom(index + 1);
+    });
+    utt.addEventListener('error', (e) => {
+      if (done) return;
+      if (intentionalStop) { done = true; return; }
+      if (e.error === 'interrupted' || e.error === 'canceled') {
+        setTimeout(() => { if (!done && !intentionalStop && btn.dataset.state === 'playing') speakFrom(index); }, 250);
+        return;
+      }
+      done = true; clearWatchdog(); resumeIdx = index; setIdle();
+    });
+    window.speechSynthesis.speak(utt);
+    armWatchdog(index);
+  }
+
+  function startSpeech(fromIndex) {
+    intentionalStop = false;
+    chunks = splitChunks(rawText);
+    window.speechSynthesis.cancel();
+    setTimeout(() => {
+      if (intentionalStop) return;
+      const voice = getSelectedVoice();
+      btn.textContent = '⏸ 一時停止'; btn.classList.add('playing');
+      btn.dataset.state = 'playing'; stopBtn.style.display = 'inline-flex';
+      label.textContent = voice && voice.localService ? 'ローカル' : voice ? 'クラウド' : '';
+      startKeepAlive(); speakFrom(fromIndex);
+    }, 300);
+  }
+
+  btn.addEventListener('click', () => {
+    const state = btn.dataset.state || 'idle';
+    if (state === 'idle') { startSpeech(resumeIdx); }
+    else if (state === 'playing') {
+      window.speechSynthesis.pause(); btn.textContent = '▶ 再開';
+      btn.classList.remove('playing'); btn.dataset.state = 'paused';
+    } else {
+      window.speechSynthesis.resume(); btn.textContent = '⏸ 一時停止';
+      btn.classList.add('playing'); btn.dataset.state = 'playing';
+    }
+  });
+  stopBtn.addEventListener('click', () => {
+    intentionalStop = true; resumeIdx = 0;
+    stopKeepAlive(); clearWatchdog(); window.speechSynthesis.cancel(); setIdle();
+  });
+
+  /* ── テキスト選択 → ここから読み上げ ── */
+  let selTip = null;
+  function getOrCreateTip() {
+    if (selTip) return selTip;
+    selTip = document.createElement('button');
+    selTip.textContent = '▶ ここから読み上げ';
+    Object.assign(selTip.style, {
+      position: 'fixed', zIndex: '9999', background: '#1a56a0', color: '#fff',
+      border: 'none', borderRadius: '6px', padding: '6px 14px', fontSize: '13px',
+      cursor: 'pointer', display: 'none', boxShadow: '0 2px 10px rgba(0,0,0,0.35)', whiteSpace: 'nowrap'
+    });
+    document.body.appendChild(selTip);
+    return selTip;
+  }
+  function hideTip() { if (selTip) selTip.style.display = 'none'; }
+  function chunkIndexFromSelection(sel) {
+    if (!chunks.length) chunks = splitChunks(rawText);
+    const range = sel.getRangeAt(0);
+    let node = range.startContainer;
+    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+    const BLOCK = new Set(['P','H1','H2','H3','H4','H5','H6','LI','BLOCKQUOTE','TD','TH']);
+    while (node && node !== article) {
+      if (node.nodeType === 1 && BLOCK.has(node.tagName)) break;
+      node = node.parentNode;
+    }
+    const blockText = (node && node !== article ? (node.innerText || node.textContent || '') : sel.toString()).trim();
+    const key = blockText.substring(0, 40).replace(/\s+/g, ' ');
+    for (let i = 0; i < chunks.length; i++) {
+      if (chunks[i].substring(0, 40).replace(/\s+/g, ' ') === key || chunks[i].includes(key.substring(0, 20))) return i;
+    }
+    return 0;
+  }
+  document.addEventListener('mouseup', (e) => {
+    if (e.target === selTip) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.toString().trim()) { hideTip(); return; }
+    try { if (!article.contains(sel.getRangeAt(0).commonAncestorContainer)) { hideTip(); return; } }
+    catch { hideTip(); return; }
+    chunks = splitChunks(rawText);
+    const idx = chunkIndexFromSelection(sel);
+    const tip = getOrCreateTip();
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    tip.style.left = Math.max(4, Math.min(rect.left, window.innerWidth - 220)) + 'px';
+    tip.style.top  = (rect.top - 44) + 'px';
+    tip.style.display = 'block';
+    tip.onclick = () => { hideTip(); window.getSelection().removeAllRanges(); resumeIdx = idx; startSpeech(idx); };
+  });
+  document.addEventListener('mousedown', (e) => { if (selTip && e.target !== selTip) hideTip(); });
+  document.addEventListener('scroll', hideTip, { passive: true });
+  window.addEventListener('beforeunload', () => window.speechSynthesis.cancel());
+})();
+
+</script>
+</body>
+</html>
